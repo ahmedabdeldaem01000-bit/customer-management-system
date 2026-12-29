@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام إدارة محتوى جاهز للبيع — Laravel CMS</title>
+<meta name="description" content="موقع مقالات كامل بلارافيل: واجهة عربية وإنجليزية، لوحة كاتب، ولوحة تحكم — متجاوب من الموبايل للديسكتوب. 18 شاشة موثّقة بالصور.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="نظام إدارة محتوى جاهز للبيع — Laravel CMS">
+<meta property="og:description" content="موقع مقالات كامل بلارافيل: واجهة، لوحة كاتب، ولوحة تحكم، متجاوب بالكامل مع بيانات تجريبية جاهزة.">
+<meta property="og:image" content="og.jpg">
+<meta name="theme-color" content="#111b26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#16202b; --ink-2:#3d4c5c; --muted:#6b7b8c;
+  --line:#e6ebf1; --bg:#f6f8fb; --card:#fff;
+  --brand:#dd783f; --brand-dark:#c9662f; --brand-soft:#fdf1ea;
+  --navy:#111b26; --radius:18px; --shadow:0 18px 40px rgba(16,26,38,.10);
+  --max:1120px;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.35;margin:0}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:20px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(246,248,251,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar__in{display:flex;align-items:center;gap:16px;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.02rem}
+.brand__mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--brand),#e9a06a);display:grid;place-items:center;color:#fff;font-weight:800;font-size:.95rem}
+.topbar__links{display:flex;align-items:center;gap:18px;font-size:.92rem;color:var(--ink-2)}
+.topbar__links a:hover{color:var(--brand)}
+.topbar .btn{padding:.5rem 1.05rem;font-size:.9rem}
+
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.8rem 1.5rem;font-weight:700;font-size:.98rem;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn--brand{background:var(--brand);color:#fff;box-shadow:0 10px 22px rgba(221,120,63,.28)}
+.btn--brand:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 14px 28px rgba(221,120,63,.34)}
+.btn--ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn--ghost:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn--dark{background:#fff;color:var(--navy)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+   radial-gradient(900px 420px at 80% -10%,rgba(221,120,63,.32),transparent 60%),
+   radial-gradient(700px 380px at 5% 10%,rgba(93,160,180,.18),transparent 60%),
+   linear-gradient(160deg,#0f1a24,#16232f 55%,#1b2b39);
+  color:#fff;padding:64px 0 0}
+.hero__in{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;align-items:center}
+.hero__eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#ffd9c4;border-radius:999px;padding:.35rem .85rem;font-size:.82rem;font-weight:600}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.1rem);font-weight:800;margin:1rem 0 .8rem;letter-spacing:-.01em}
+.hero h1 span{color:#f3a878}
+.hero p{color:#c8d5e1;font-size:clamp(.98rem,1.6vw,1.12rem);max-width:56ch;margin:0 0 1.6rem}
+.hero__cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero__meta{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1.8rem;color:#9fb2c3;font-size:.86rem}
+.hero__meta b{color:#fff;font-weight:700}
+.hero__shot{margin-top:10px;border-radius:16px 16px 0 0;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-bottom:0;box-shadow:0 -10px 60px rgba(0,0,0,.35);background:#0d1721}
+.hero__chrome{display:flex;align-items:center;gap:6px;padding:9px 12px;background:rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.08)}
+.hero__chrome i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);display:block}
+.hero__chrome span{margin-inline-start:auto;color:#8ea2b4;font-size:.72rem}
+.hero__viewport{height:300px;overflow:hidden}
+.hero__viewport img{width:100%;height:auto}
+
+/* numbers */
+.numbers{background:var(--navy);color:#fff;padding:26px 0 30px}
+.numbers__in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:center}
+.numbers b{display:block;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:#f3a878}
+.numbers span{font-size:.84rem;color:#a9bacb}
+
+/* groups + screens */
+section{scroll-margin-top:80px}
+.group{padding:54px 0 6px}
+.group__head{max-width:640px;margin-bottom:26px}
+.group__head h2{font-size:clamp(1.35rem,2.6vw,1.8rem);font-weight:800}
+.group__head p{color:var(--muted);margin:.35rem 0 0}
+.screen{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:20px;box-shadow:0 1px 2px rgba(16,26,38,.04)}
+.screen__head{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.screen__num{flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:.86rem}
+.screen__text{flex:1 1 auto;min-width:0}
+.screen__text h3{font-size:1.08rem;font-weight:700}
+.screen__text p{color:var(--muted);font-size:.9rem;margin:.2rem 0 0}
+.screen__open{flex:0 0 auto;font-size:.82rem;font-weight:700;color:var(--brand);border:1px solid #f3d8c8;background:#fff;border-radius:999px;padding:.35rem .85rem;transition:background .2s ease}
+.screen__open:hover{background:var(--brand-soft)}
+.screen__devices{display:grid;grid-template-columns:minmax(0,1fr) 196px;gap:16px;align-items:start}
+
+.device{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;margin:0}
+.device--desktop .device__chrome{display:flex;align-items:center;gap:5px;padding:8px 10px;background:#f3f6f9;border-bottom:1px solid var(--line)}
+.device--desktop .device__chrome i{width:8px;height:8px;border-radius:50%;background:#d7dfe8;display:block}
+.device--desktop .device__chrome span{margin-inline-start:auto;font-size:.7rem;color:var(--muted)}
+.device__viewport{display:block;height:var(--vh,470px);overflow:hidden;background:#eef2f6}
+.device__viewport img{width:100%;height:auto;transition:transform 7s cubic-bezier(.25,.6,.3,1)}
+.device:hover .device__viewport img{transform:translateY(min(0px,calc(-100% + var(--vh,470px))))}
+.device--phone{position:relative;padding:8px;background:#0f1a24;border-color:#0f1a24;border-radius:20px}
+.device--phone .device__viewport{height:var(--vh,470px);border-radius:13px}
+.device--phone .device__notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:52px;height:6px;border-radius:99px;background:rgba(255,255,255,.35);z-index:2}
+.device--phone figcaption{text-align:center;color:#8ea2b4;font-size:.7rem;padding-top:6px}
+
+/* features */
+.features{padding:56px 0 10px}
+.features h2{font-size:clamp(1.35rem,2.6vw,1.8rem);font-weight:800;margin-bottom:6px}
+.features>p{color:var(--muted);margin:0 0 24px}
+.features__grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.feature{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .22s ease,box-shadow .22s ease}
+.feature:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.ico{width:34px;height:34px;color:var(--brand);margin-bottom:10px}
+.feature h3{font-size:1rem;font-weight:700}
+.feature p{color:var(--muted);font-size:.89rem;margin:.3rem 0 0}
+
+/* tech + included */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:50px 0 10px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.panel h2{font-size:1.15rem;font-weight:800;margin-bottom:14px}
+.chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:#f1f5f9;color:var(--ink-2);border-radius:999px;padding:.35rem .85rem;font-size:.84rem;font-weight:600}
+.panel ul.plain{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.panel ul.plain li{display:flex;gap:10px;color:var(--ink-2);font-size:.92rem}
+.panel ul.plain li::before{content:"";flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--brand);margin-top:.55rem}
+code{background:#f1f5f9;border-radius:6px;padding:.12rem .4rem;font-size:.85em;direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+/* cta */
+.cta{padding:44px 0 60px}
+.cta__in{background:linear-gradient(150deg,#111b26,#1d2f3f);color:#fff;border-radius:24px;padding:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
+.cta h2{font-size:clamp(1.3rem,2.6vw,1.75rem);font-weight:800}
+.cta p{color:#b9c8d6;margin:.5rem 0 0;max-width:52ch}
+.cta__actions{display:flex;flex-direction:column;gap:.6rem;align-items:flex-start}
+.cta__price{color:#8ea2b4;font-size:.84rem}
+footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--muted);font-size:.84rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+[data-reveal].in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .numbers__in{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .hero{padding-top:44px}
+  .hero__viewport{height:220px}
+  .cta__in{padding:28px}
+}
+@media (max-width:720px){
+  .topbar__links{display:none}
+  .screen{padding:16px}
+  .screen__devices{grid-template-columns:minmax(0,1fr);gap:14px}
+  .device--phone{max-width:220px;margin-inline:auto}
+  .device__viewport{height:360px}
+  .screen__open{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  [data-reveal]{opacity:1;transform:none;transition:none}
+  .device:hover .device__viewport img{transform:none}
+  .device__viewport img{transition:none}
+  .btn,.feature,.screen__open{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="#top"><span class="brand__mark">C</span> CMS بلارافيل</a>
+    <nav class="topbar__links">
+      <a href="#screens">الشاشات</a>
+      <a href="#features">المزايا</a>
+      <a href="#tech">التقنيات</a>
+    </nav>
+    <a class="btn btn--brand" href="https://wa.me/201155991724" target="_blank" rel="noopener">تواصل للتفاوض</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero__in">
+      <div>
+        <span class="hero__eyebrow">جاهز للبيع · كود كامل · بيانات تجريبية</span>
+        <h1>نظام إدارة محتوى <span>بلارافيل</span> جاهز يشتغل من أول يوم</h1>
+        <p>موقع مقالات كامل: واجهة للزوار، لوحة كاتب، ولوحة تحكم للإدارة. متجاوب من 390px للموبايل لحد 1280px للديسكتوب، ومصمّم بحركات خفيفة بدون أي مكتبة إضافية.</p>
+        <div class="hero__cta">
+          <a class="btn btn--brand" href="#screens">شوف الشاشات</a>
+          <a class="btn btn--ghost" href="https://wa.me/201155991724" target="_blank" rel="noopener">اطلب نسخة أو تخصيص</a>
+        </div>
+        <div class="hero__meta">
+          <span><b>18</b> شاشة موثّقة</span>
+          <span><b>4</b> أدوار مستخدمين</span>
+          <span><b>100%</b> متجاوب</span>
+        </div>
+      </div>
+      <div class="hero__shot">
+        <div class="hero__chrome"><i></i><i></i><i></i><span>الرئيسية — 1280px</span></div>
+        <div class="hero__viewport"><img src="shots/home-d.webp" alt="الصفحة الرئيسية على الديسكتوب" width="1000" height="2098"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="numbers">
+  <div class="wrap numbers__in">
+    <div><b>18</b><span>شاشة بالصور</span></div>
+    <div><b>4</b><span>أدوار وصلاحيات</span></div>
+    <div><b>2</b><span>مقاس لكل شاشة</span></div>
+    <div><b>0</b><span>مكتبة حركة إضافية</span></div>
+  </div>
+</div>
+
+<main class="wrap" id="screens">
+
+    <section class="group" id="g-1">
+      <div class="group__head" data-reveal>
+        <h2>واجهة الموقع</h2>
+        <p>الشاشات اللي بيشوفها الزائر</p>
+      </div>
+      <div class="group__screens">
+      <article class="screen" data-reveal>
+        <header class="screen__head">
+          <span class="screen__num">01</span>
+          <div class="screen__text">
+            <h3>الرئيسية</h3>
+            <p>هيرو متحرك، شريط أرقام حقيقية، الأكثر قراءة، آخر المقالات، التصنيفات، وفوتر بالاشتراك.</p>
+          </div>
+          <a class="screen__open" href="shots/home-d.webp" target="_blank" rel="noopener">عرض كامل</a>
+        </header>
+        <div class="screen__devices">
+          <figure class="device device--desktop">
+            <div class="device__chrome"><i></i><i></i><i></i><span>1280px</span></div>
+            <a class="device__viewport" href="shots/home-d.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/home-d.webp" alt="شاشة الرئيسية على الديسكتوب" width="1000" height="2098" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure class="device device--phone">
+            <div class="device__notch"></div>
+            <a class="device__viewport" href="shots/home-m.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/home-m.webp" alt="شاشة الرئيسية على الموبايل" width="390" height="4103" loading="lazy" decoding="async">
+            </a>
+            <figcaption>390px</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="screen" data-reveal>
+        <header class="screen__head">
+          <span class="screen__num">02</span>
+          <div class="screen__text">
+            <h3>المقالات</h3>
+            <p>كل المقالات مع البحث والترقيم، وكل كارت فيه صورة وعنوان وتقييم بالنجوم واسم الكاتب.</p>
+          </div>
+          <a class="screen__open" href="shots/articles-d.webp" target="_blank" rel="noopener">عرض كامل</a>
+        </header>
+        <div class="screen__devices">
+          <figure class="device device--desktop">
+            <div class="device__chrome"><i></i><i></i><i></i><span>1280px</span></div>
+            <a class="device__viewport" href="shots/articles-d.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/articles-d.webp" alt="شاشة المقالات على الديسكتوب" width="1000" height="2237" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure class="device device--phone">
+            <div class="device__notch"></div>
+            <a class="device__viewport" href="shots/articles-m.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/articles-m.webp" alt="شاشة المقالات على الموبايل" width="390" height="4271" loading="lazy" decoding="async">
+            </a>
+            <figcaption>390px</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="screen" data-reveal>
+        <header class="screen__head">
+          <span class="screen__num">03</span>
+          <div class="screen__text">
+            <h3>صفحة المقال</h3>
+            <p>صورة كبيرة، تقييم، حفظ في المفضلة، إعجاب، تعليقات، ونموذج إضافة تعليق.</p>
+          </div>
+          <a class="screen__open" href="shots/article-d.webp" target="_blank" rel="noopener">عرض كامل</a>
+        </header>
+        <div class="screen__devices">
+          <figure class="device device--desktop">
+            <div class="device__chrome"><i></i><i></i><i></i><span>1280px</span></div>
+            <a class="device__viewport" href="shots/article-d.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/article-d.webp" alt="شاشة صفحة المقال على الديسكتوب" width="1000" height="1493" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure class="device device--phone">
+            <div class="device__notch"></div>
+            <a class="device__viewport" href="shots/article-m.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/article-m.webp" alt="شاشة صفحة المقال على الموبايل" width="390" height="2220" loading="lazy" decoding="async">
+            </a>
+            <figcaption>390px</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="screen" data-reveal>
+        <header class="screen__head">
+          <span class="screen__num">04</span>
+          <div class="screen__text">
+            <h3>التصنيفات</h3>
+            <p>شبكة تصنيفات بصور، وكل تصنيف بيفتح مقالاته.</p>
+          </div>
+          <a class="screen__open" href="shots/categories-d.webp" target="_blank" rel="noopener">عرض كامل</a>
+        </header>
+        <div class="screen__devices">
+          <figure class="device device--desktop">
+            <div class="device__chrome"><i></i><i></i><i></i><span>1280px</span></div>
+            <a class="device__viewport" href="shots/categories-d.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/categories-d.webp" alt="شاشة التصنيفات على الديسكتوب" width="1000" height="992" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure class="device device--phone">
+            <div class="device__notch"></div>
+            <a class="device__viewport" href="shots/categories-m.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/categories-m.webp" alt="شاشة التصنيفات على الموبايل" width="390" height="2120" loading="lazy" decoding="async">
+            </a>
+            <figcaption>390px</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="screen" data-reveal>
+        <header class="screen__head">
+          <span class="screen__num">05</span>
+          <div class="screen__text">
+            <h3>مقالات تصنيف</h3>
+            <p>صفحة تصنيف واحدة بكل مقالاتها وترقيم.</p>
+          </div>
+          <a class="screen__open" href="shots/category-d.webp" target="_blank" rel="noopener">عرض كامل</a>
+        </header>
+        <div class="screen__devices">
+          <figure class="device device--desktop">
+            <div class="device__chrome"><i></i><i></i><i></i><span>1280px</span></div>
+            <a class="device__viewport" href="shots/category-d.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/category-d.webp" alt="شاشة مقالات تصنيف على الديسكتوب" width="1000" height="880" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure class="device device--phone">
+            <div class="device__notch"></div>
+            <a class="device__viewport" href="shots/category-m.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/category-m.webp" alt="شاشة مقالات تصنيف على الموبايل" width="390" height="998" loading="lazy" decoding="async">
+            </a>
+            <figcaption>390px</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="screen" data-reveal>
+        <header class="screen__head">
+          <span class="screen__num">06</span>
+          <div class="screen__text">
+            <h3>تواصل معنا</h3>
+            <p>نموذج رسالة بيوصل على طول لصفحة رسائل التواصل في لوحة التحكم.</p>
+          </div>
+          <a class="screen__open" href="shots/contact-d.webp" target="_blank" rel="noopener">عرض كامل</a>
+        </header>
+        <div class="screen__devices">
+          <figure class="device device--desktop">
+            <div class="device__chrome"><i></i><i></i><i></i><span>1280px</span></div>
+            <a class="device__viewport" href="shots/contact-d.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/contact-d.webp" alt="شاشة تواصل معنا على الديسكتوب" width="1000" height="1119" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure class="device device--phone">
+            <div class="device__notch"></div>
+            <a class="device__viewport" href="shots/contact-m.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/contact-m.webp" alt="شاشة تواصل معنا على الموبايل" width="390" height="1605" loading="lazy" decoding="async">
+            </a>
+            <figcaption>390px</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="screen" data-reveal>
+        <header class="screen__head">
+          <span class="screen__num">07</span>
+          <div class="screen__text">
+            <h3>المفضلة</h3>
+            <p>المقالات اللي المستخدم حفظها، مع زر إزالة من نفس الكارت.</p>
+          </div>
+          <a class="screen__open" href="shots/wishlist-d.webp" target="_blank" rel="noopener">عرض كامل</a>
+        </header>
+        <div class="screen__devices">
+          <figure class="device device--desktop">
+            <div class="device__chrome"><i></i><i></i><i></i><span>1280px</span></div>
+            <a class="device__viewport" href="shots/wishlist-d.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/wishlist-d.webp" alt="شاشة المفضلة على الديسكتوب" width="1000" height="703" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure class="device device--phone">
+            <div class="device__notch"></div>
+            <a class="device__viewport" href="shots/wishlist-m.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/wishlist-m.webp" alt="شاشة المفضلة على الموبايل" width="390" height="844" loading="lazy" decoding="async">
+            </a>
+            <figcaption>390px</figcaption>
+          </figure>
+        </div>
+      </article></div>
+    </section>
+    <section class="group" id="g-2">
+      <div class="group__head" data-reveal>
+        <h2>الحساب</h2>
+        <p>الدخول وإدارة الحساب</p>
+      </div>
+      <div class="group__screens">
+      <article class="screen" data-reveal>
+        <header class="screen__head">
+          <span class="screen__num">08</span>
+          <div class="screen__text">
+            <h3>تسجيل الدخول</h3>
+            <p>شاشة دخول وتسجيل، وصلاحيات على مستوى المسارات.</p>
+          </div>
+          <a class="screen__open" href="shots/login-d.webp" target="_blank" rel="noopener">عرض كامل</a>
+        </header>
+        <div class="screen__devices">
+          <figure class="device device--desktop">
+            <div class="device__chrome"><i></i><i></i><i></i><span>1280px</span></div>
+            <a class="device__viewport" href="shots/login-d.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/login-d.webp" alt="شاشة تسجيل الدخول على الديسكتوب" width="1000" height="703" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure class="device device--phone">
+            <div class="device__notch"></div>
+            <a class="device__viewport" href="shots/login-m.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/login-m.webp" alt="شاشة تسجيل الدخول على الموبايل" width="390" height="844" loading="lazy" decoding="async">
+            </a>
+            <figcaption>390px</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="screen" data-reveal>
+        <header class="screen__head">
+          <span class="screen__num">09</span>
+          <div class="screen__text">
+            <h3>البروفايل</h3>
+            <p>تعديل الاسم والإيميل والموبايل والصورة، تغيير الباسورد، وحذف الحساب — بنفس شكل الموقع.</p>
+          </div>
+          <a class="screen__open" href="shots/profile-d.webp" target="_blank" rel="noopener">عرض كامل</a>
+        </header>
+        <div class="screen__devices">
+          <figure class="device device--desktop">
+            <div class="device__chrome"><i></i><i></i><i></i><span>1280px</span></div>
+            <a class="device__viewport" href="shots/profile-d.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/profile-d.webp" alt="شاشة البروفايل على الديسكتوب" width="1000" height="1438" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure class="device device--phone">
+            <div class="device__notch"></div>
+            <a class="device__viewport" href="shots/profile-m.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/profile-m.webp" alt="شاشة البروفايل على الموبايل" width="390" height="2488" loading="lazy" decoding="async">
+            </a>
+            <figcaption>390px</figcaption>
+          </figure>
+        </div>
+      </article></div>
+    </section>
+    <section class="group" id="g-3">
+      <div class="group__head" data-reveal>
+        <h2>لوحة الكاتب</h2>
+        <p>لكل كاتب مقالاته</p>
+      </div>
+      <div class="group__screens">
+      <article class="screen" data-reveal>
+        <header class="screen__head">
+          <span class="screen__num">10</span>
+          <div class="screen__text">
+            <h3>لوحة الكاتب</h3>
+            <p>إحصائيات الكاتب ومقالاته في مكان واحد.</p>
+          </div>
+          <a class="screen__open" href="shots/author-dashboard-d.webp" target="_blank" rel="noopener">عرض كامل</a>
+        </header>
+        <div class="screen__devices">
+          <figure class="device device--desktop">
+            <div class="device__chrome"><i></i><i></i><i></i><span>1280px</span></div>
+            <a class="device__viewport" href="shots/author-dashboard-d.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/author-dashboard-d.webp" alt="شاشة لوحة الكاتب على الديسكتوب" width="1000" height="703" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure class="device device--phone">
+            <div class="device__notch"></div>
+            <a class="device__viewport" href="shots/author-dashboard-m.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/author-dashboard-m.webp" alt="شاشة لوحة الكاتب على الموبايل" width="390" height="844" loading="lazy" decoding="async">
+            </a>
+            <figcaption>390px</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="screen" data-reveal>
+        <header class="screen__head">
+          <span class="screen__num">11</span>
+          <div class="screen__text">
+            <h3>مقالاتي</h3>
+            <p>جدول بمقالات الكاتب مع تعديل وحذف.</p>
+          </div>
+          <a class="screen__open" href="shots/author-posts-d.webp" target="_blank" rel="noopener">عرض كامل</a>
+        </header>
+        <div class="screen__devices">
+          <figure class="device device--desktop">
+            <div class="device__chrome"><i></i><i></i><i></i><span>1280px</span></div>
+            <a class="device__viewport" href="shots/author-posts-d.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/author-posts-d.webp" alt="شاشة مقالاتي على الديسكتوب" width="1000" height="703" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure class="device device--phone">
+            <div class="device__notch"></div>
+            <a class="device__viewport" href="shots/author-posts-m.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/author-posts-m.webp" alt="شاشة مقالاتي على الموبايل" width="390" height="844" loading="lazy" decoding="async">
+            </a>
+            <figcaption>390px</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="screen" data-reveal>
+        <header class="screen__head">
+          <span class="screen__num">12</span>
+          <div class="screen__text">
+            <h3>مقال جديد</h3>
+            <p>نموذج إنشاء مقال: عنوان، تصنيف، صورة، ووصف.</p>
+          </div>
+          <a class="screen__open" href="shots/author-create-d.webp" target="_blank" rel="noopener">عرض كامل</a>
+        </header>
+        <div class="screen__devices">
+          <figure class="device device--desktop">
+            <div class="device__chrome"><i></i><i></i><i></i><span>1280px</span></div>
+            <a class="device__viewport" href="shots/author-create-d.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/author-create-d.webp" alt="شاشة مقال جديد على الديسكتوب" width="1000" height="703" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure class="device device--phone">
+            <div class="device__notch"></div>
+            <a class="device__viewport" href="shots/author-create-m.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/author-create-m.webp" alt="شاشة مقال جديد على الموبايل" width="390" height="844" loading="lazy" decoding="async">
+            </a>
+            <figcaption>390px</figcaption>
+          </figure>
+        </div>
+      </article></div>
+    </section>
+    <section class="group" id="g-4">
+      <div class="group__head" data-reveal>
+        <h2>لوحة التحكم</h2>
+        <p>إدارة الموقع بالكامل</p>
+      </div>
+      <div class="group__screens">
+      <article class="screen" data-reveal>
+        <header class="screen__head">
+          <span class="screen__num">13</span>
+          <div class="screen__text">
+            <h3>لوحة التحكم</h3>
+            <p>كروت إحصائية بعدّادات متحركة، وأكثر المقالات قراءة.</p>
+          </div>
+          <a class="screen__open" href="shots/admin-dashboard-d.webp" target="_blank" rel="noopener">عرض كامل</a>
+        </header>
+        <div class="screen__devices">
+          <figure class="device device--desktop">
+            <div class="device__chrome"><i></i><i></i><i></i><span>1280px</span></div>
+            <a class="device__viewport" href="shots/admin-dashboard-d.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/admin-dashboard-d.webp" alt="شاشة لوحة التحكم على الديسكتوب" width="1000" height="703" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure class="device device--phone">
+            <div class="device__notch"></div>
+            <a class="device__viewport" href="shots/admin-dashboard-m.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/admin-dashboard-m.webp" alt="شاشة لوحة التحكم على الموبايل" width="390" height="844" loading="lazy" decoding="async">
+            </a>
+            <figcaption>390px</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="screen" data-reveal>
+        <header class="screen__head">
+          <span class="screen__num">14</span>
+          <div class="screen__text">
+            <h3>إدارة المقالات</h3>
+            <p>جدول المقالات مع بحث وأزرار أكشن على كل صف.</p>
+          </div>
+          <a class="screen__open" href="shots/admin-articles-d.webp" target="_blank" rel="noopener">عرض كامل</a>
+        </header>
+        <div class="screen__devices">
+          <figure class="device device--desktop">
+            <div class="device__chrome"><i></i><i></i><i></i><span>1280px</span></div>
+            <a class="device__viewport" href="shots/admin-articles-d.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/admin-articles-d.webp" alt="شاشة إدارة المقالات على الديسكتوب" width="1000" height="703" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure class="device device--phone">
+            <div class="device__notch"></div>
+            <a class="device__viewport" href="shots/admin-articles-m.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/admin-articles-m.webp" alt="شاشة إدارة المقالات على الموبايل" width="390" height="844" loading="lazy" decoding="async">
+            </a>
+            <figcaption>390px</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="screen" data-reveal>
+        <header class="screen__head">
+          <span class="screen__num">15</span>
+          <div class="screen__text">
+            <h3>إدارة التصنيفات</h3>
+            <p>إضافة وتعديل وحذف التصنيفات بصورها.</p>
+          </div>
+          <a class="screen__open" href="shots/admin-categories-d.webp" target="_blank" rel="noopener">عرض كامل</a>
+        </header>
+        <div class="screen__devices">
+          <figure class="device device--desktop">
+            <div class="device__chrome"><i></i><i></i><i></i><span>1280px</span></div>
+            <a class="device__viewport" href="shots/admin-categories-d.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/admin-categories-d.webp" alt="شاشة إدارة التصنيفات على الديسكتوب" width="1000" height="703" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure class="device device--phone">
+            <div class="device__notch"></div>
+            <a class="device__viewport" href="shots/admin-categories-m.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/admin-categories-m.webp" alt="شاشة إدارة التصنيفات على الموبايل" width="390" height="844" loading="lazy" decoding="async">
+            </a>
+            <figcaption>390px</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="screen" data-reveal>
+        <header class="screen__head">
+          <span class="screen__num">16</span>
+          <div class="screen__text">
+            <h3>إدارة التعليقات</h3>
+            <p>مراجعة تعليقات الزوار وحذف غير المناسب.</p>
+          </div>
+          <a class="screen__open" href="shots/admin-comments-d.webp" target="_blank" rel="noopener">عرض كامل</a>
+        </header>
+        <div class="screen__devices">
+          <figure class="device device--desktop">
+            <div class="device__chrome"><i></i><i></i><i></i><span>1280px</span></div>
+            <a class="device__viewport" href="shots/admin-comments-d.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/admin-comments-d.webp" alt="شاشة إدارة التعليقات على الديسكتوب" width="1000" height="703" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure class="device device--phone">
+            <div class="device__notch"></div>
+            <a class="device__viewport" href="shots/admin-comments-m.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/admin-comments-m.webp" alt="شاشة إدارة التعليقات على الموبايل" width="390" height="844" loading="lazy" decoding="async">
+            </a>
+            <figcaption>390px</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="screen" data-reveal>
+        <header class="screen__head">
+          <span class="screen__num">17</span>
+          <div class="screen__text">
+            <h3>رسائل التواصل</h3>
+            <p>كل رسالة جاية من نموذج "تواصل معنا".</p>
+          </div>
+          <a class="screen__open" href="shots/admin-contact-d.webp" target="_blank" rel="noopener">عرض كامل</a>
+        </header>
+        <div class="screen__devices">
+          <figure class="device device--desktop">
+            <div class="device__chrome"><i></i><i></i><i></i><span>1280px</span></div>
+            <a class="device__viewport" href="shots/admin-contact-d.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/admin-contact-d.webp" alt="شاشة رسائل التواصل على الديسكتوب" width="1000" height="703" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure class="device device--phone">
+            <div class="device__notch"></div>
+            <a class="device__viewport" href="shots/admin-contact-m.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/admin-contact-m.webp" alt="شاشة رسائل التواصل على الموبايل" width="390" height="844" loading="lazy" decoding="async">
+            </a>
+            <figcaption>390px</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="screen" data-reveal>
+        <header class="screen__head">
+          <span class="screen__num">18</span>
+          <div class="screen__text">
+            <h3>الإعدادات</h3>
+            <p>إعدادات الموقع من لوحة واحدة.</p>
+          </div>
+          <a class="screen__open" href="shots/admin-settings-d.webp" target="_blank" rel="noopener">عرض كامل</a>
+        </header>
+        <div class="screen__devices">
+          <figure class="device device--desktop">
+            <div class="device__chrome"><i></i><i></i><i></i><span>1280px</span></div>
+            <a class="device__viewport" href="shots/admin-settings-d.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/admin-settings-d.webp" alt="شاشة الإعدادات على الديسكتوب" width="1000" height="703" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <figure class="device device--phone">
+            <div class="device__notch"></div>
+            <a class="device__viewport" href="shots/admin-settings-m.webp" target="_blank" rel="noopener" style="--vh:470px">
+              <img src="shots/admin-settings-m.webp" alt="شاشة الإعدادات على الموبايل" width="390" height="844" loading="lazy" decoding="async">
+            </a>
+            <figcaption>390px</figcaption>
+          </figure>
+        </div>
+      </article></div>
+    </section>
+</main>
+
+<section class="features wrap" id="features">
+  <h2>المزايا</h2>
+  <p>اللي بيتسلّم شغال فعلاً، مش وعد في بريزنتيشن.</p>
+  <ul class="features__grid"><li class="feature" data-reveal><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="14" height="10" rx="1.5"/><path d="M2.5 17h14"/><rect x="17.5" y="9" width="4" height="10" rx="1"/></svg><h3>متجاوب بالكامل</h3><p>كل شاشة اتظبطت واتصوّرت على 390px و1280px، بدون أي scroll أفقي.</p></li><li class="feature" data-reveal><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.2-3 7.6-7 9.5-4-1.9-7-5.3-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg><h3>أدوار وصلاحيات</h3><p>مستخدم، كاتب، مدير، وأدمن — كل دور بيشوف اللي يخصه بس.</p></li><li class="feature" data-reveal><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L15.5 5l3.5 3.5L8.5 19z"/><path d="M13.5 7l3.5 3.5"/></svg><h3>لوحة كاتب</h3><p>إنشاء وتعديل المقالات مع رفع الصور من المتصفح.</p></li><li class="feature" data-reveal><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><h3>لوحة تحكم كاملة</h3><p>مقالات، تصنيفات، تعليقات، رسائل، وإعدادات من مكان واحد.</p></li><li class="feature" data-reveal><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.9z"/></svg><h3>تفاعل الزوار</h3><p>تقييم بالنجوم، إعجاب، تعليقات، ومفضلة لكل مستخدم.</p></li><li class="feature" data-reveal><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.4 3.6 5.3 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.3-3.6-8.5s1.2-6.1 3.6-8.5z"/></svg><h3>عربي وإنجليزي</h3><p>الواجهة بتستوعب المحتوى بالعربي والإنجليزي مع RTL للعناوين العربية.</p></li><li class="feature" data-reveal><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c2.5-6 5-6 7.5 0s5 6 7.5 0"/><circle cx="12" cy="12" r="9"/></svg><h3>حركات خفيفة</h3><p>CSS وJS عادي بدون أي مكتبة إضافية، وبتتقفل لو الجهاز فيه Reduce motion.</p></li><li class="feature" data-reveal><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><h3>بيانات تجريبية جاهزة</h3><p>10 مقالات، 9 تصنيفات، و16 كاتب — تشغّل seed وتلاقي الموقع مليان.</p></li></ul>
+</section>
+
+<section class="split wrap" id="tech">
+  <div class="panel">
+    <h2>التقنيات</h2>
+    <ul class="chips"><li><span dir="ltr">Laravel 10</span></li><li><span dir="ltr">PHP 8.1+</span></li><li><span dir="ltr">MySQL / SQLite</span></li><li><span dir="ltr">Blade</span></li><li><span dir="ltr">Bootstrap 5</span></li><li><span dir="ltr">AdminLTE 3</span></li><li><span dir="ltr">Vite</span></li><li><span dir="ltr">Tailwind (شاشات الدخول)</span></li></ul>
+  </div>
+  <div class="panel">
+    <h2>اللي بيوصلك</h2>
+    <ul class="plain">
+      <li>الكود كامل على برانش <code>responsive</code> في ريبو GitHub.</li>
+      <li>Seeder للبيانات التجريبية: 10 مقالات، 9 تصنيفات، 16 كاتب.</li>
+      <li>التشغيل: <code>composer install</code> ثم <code>npm ci &amp;&amp; npm run build</code> ثم <code>php artisan migrate --seed</code>.</li>
+      <li>الهوية: اسم الموقع من <code>APP_NAME</code> والألوان من متغيّرات CSS.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta wrap">
+  <div class="cta__in">
+    <div>
+      <h2>عايز نسخة معدّلة على مقاسك؟</h2>
+      <p>هوية جديدة، أقسام إضافية، ترجمة كاملة، أو ربط بوابات دفع — كل ده يتنفّذ على نفس الأساس. ابعت اللي محتاجه ونرد عليك بالتفاصيل.</p>
+    </div>
+    <div class="cta__actions">
+      <a class="btn btn--brand" href="https://wa.me/201155991724" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+      <span class="cta__price">السعر: تواصل للتفاوض</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 — نظام إدارة محتوى بلارافيل.</span>
+    <span>كل الصور من نسخة الديمو الحقيقية، والمقاس مكتوب مع كل شاشة.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var items = document.querySelectorAll('[data-reveal]');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  items.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
