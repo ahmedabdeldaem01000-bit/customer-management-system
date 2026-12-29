@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Article;
+use App\Models\Contact;
 use App\Models\Category;
 use App\Models\Like;
 use App\Models\Rating;
@@ -28,10 +29,12 @@ class DemoContentSeeder extends Seeder
         $authors = $this->createAuthors();
         $categories = $this->createCategories();
         $this->createArticles($authors, $categories);
+        $this->createMessages();
     }
 
     private function clearPlaceholderRows(): void
     {
+        Contact::query()->delete();
         Wishlist::query()->delete();
         Like::query()->delete();
         Rating::query()->delete();
@@ -136,6 +139,60 @@ class DemoContentSeeder extends Seeder
         }
 
         return $categories;
+    }
+
+    /**
+     * A few inbox messages so the dashboard's message panel shows real content.
+     */
+    private function createMessages(): void
+    {
+        $rows = [
+            [
+                'name' => 'هشام فؤاد',
+                'email' => 'hisham.fouad@example.com',
+                'phone' => '01001234567',
+                'subject' => 'سؤال عن رفع الصور',
+                'message' => 'مساء الخير، عندي سؤال بسيط: أقصى حجم للصورة الواحدة في المقال قد إيه؟ وهل بيتم ضغطها أوتوماتيك ولا لأ؟',
+                'hours_ago' => 5,
+            ],
+            [
+                'name' => 'Dina Kamal',
+                'email' => 'dina.kamal@example.com',
+                'phone' => '01122334455',
+                'subject' => 'Adding a second editor',
+                'message' => 'We are three editors and one admin. Can I create separate accounts for the other two with the same publishing rights?',
+                'hours_ago' => 26,
+            ],
+            [
+                'name' => 'مصطفى الشريف',
+                'email' => 'mostafa.sherif@example.com',
+                'phone' => '01233445566',
+                'subject' => 'طلب عرض سعر',
+                'message' => 'محتاج أعرف تكلفة تركيب النظام على سيرفر خاص بينا، وكام مدة التنفيذ تقريبًا. شكرًا.',
+                'hours_ago' => 51,
+            ],
+            [
+                'name' => 'Rania Adel',
+                'email' => 'rania.adel@example.com',
+                'phone' => '01099887766',
+                'subject' => 'Arabic search',
+                'message' => 'Does the search handle Arabic words with different forms, or is it an exact match only? Trying it on the demo returned a few results I did not expect.',
+                'hours_ago' => 73,
+            ],
+        ];
+
+        foreach ($rows as $row) {
+            $contact = Contact::create([
+                'name' => $row['name'],
+                'email' => $row['email'],
+                'phone' => $row['phone'],
+                'subject' => $row['subject'],
+                'message' => $row['message'],
+            ]);
+            $contact->created_at = Carbon::now()->subHours($row['hours_ago']);
+            $contact->updated_at = $contact->created_at;
+            $contact->save();
+        }
     }
 
     private function createArticles(array $authors, array $categories): void

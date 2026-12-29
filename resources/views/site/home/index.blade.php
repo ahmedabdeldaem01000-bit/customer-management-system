@@ -5,9 +5,9 @@
 @section('content')
 
 @include('site.layout.landing', [
-    'title' => "Let's do it together.",
-    'subTitle' => 'We travel the world in search of stories. Come along for the ride.',
-    'cta' => ['url' => route('article.index'), 'label' => 'Start reading'],
+    'title' => 'Publish your best work.',
+    'subTitle' => 'Articles, categories, authors and roles - one editorial platform that is ready on day one.',
+    'cta' => ['url' => route('article.index'), 'label' => 'Browse the articles'],
     'stats' => $stats,
 ])
     <div class="categories col-12 ">
