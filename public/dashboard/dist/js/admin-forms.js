@@ -249,6 +249,19 @@
 
             input.parentNode.insertBefore(field, input);
             field.appendChild(input);
+
+            // AdminLTE wraps the input in a custom-file block; its label
+            // ("Upload Image" / "Browse") would sit on top of the new drop
+            // zone, so drop it and let the wrapper size to the field.
+            var label = field.parentNode ? field.parentNode.querySelector('.custom-file-label') : null;
+            if (label) {
+                label.style.display = 'none';
+            }
+            var chrome = field.closest('.custom-file');
+            if (chrome) {
+                chrome.style.display = 'contents';
+            }
+
             buildImageField(field);
         });
     }
