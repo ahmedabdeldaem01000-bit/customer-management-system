@@ -1,0 +1,988 @@
+/*
+ * Single article page: cover header, reading column, author card, comments.
+ * Built from the same pieces as the archive (articles.css), so the two pages
+ * read as one site: white cards, #27ae60 accent, Lora headings.
+ */
+
+/* home/style.css gives every main a flex column and a 7% padding; this page
+ * wants a full bleed cover, so the wrapper is reset here. */
+main.art {
+    display: block;
+    width: 100%;
+    padding: 0 !important;
+    background: #f7f7f7;
+}
+
+/* index.css capitalizes every word on the site. Short labels survive that,
+ * running prose does not, so the reading text here keeps its own case. */
+main.art .art-body *,
+main.art .art-hero__meta span,
+main.art .art-hero__meta time {
+    text-transform: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * 1. Cover header
+ * ------------------------------------------------------------------ */
+
+.art-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    min-height: 31rem;
+    overflow: hidden;
+    background: #1b242c;
+    isolation: isolate;
+}
+
+.art-hero__img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+}
+
+.art-hero__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(180deg, rgba(10, 16, 22, 0.86) 0%, rgba(10, 16, 22, 0.42) 42%, rgba(10, 16, 22, 0.93) 100%);
+}
+
+.art-hero__inner {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 9rem 1.15rem 2.6rem;
+    color: #fff;
+}
+
+.art-crumbs {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.art-crumbs a {
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+}
+
+.art-crumbs a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.art-hero__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.9rem;
+}
+
+.art-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 0.76rem;
+    text-decoration: none;
+    backdrop-filter: blur(4px);
+}
+
+.art-chip:hover {
+    background: #27ae60;
+    border-color: #27ae60;
+    color: #fff;
+}
+
+.art-hero__title {
+    max-width: 62rem;
+    margin: 0 0 1.3rem;
+    font-family: "Lora", serif;
+    font-size: clamp(1.7rem, 3.6vw, 3rem);
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.2px;
+    color: #fff;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+
+.art-hero__meta {
+    display: flex;
+    text-transform: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.86rem;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.art-hero__avatar {
+    width: 42px;
+    height: 42px;
+    margin-inline-end: 0.15rem;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    object-fit: cover;
+    background: #eef1f4;
+}
+
+.art-hero__author {
+    font-weight: 700;
+    color: #fff;
+}
+
+.art-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+/* Reading progress bar, pinned under the top edge. */
+.art-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2000;
+    height: 3px;
+    background: rgba(39, 174, 96, 0.14);
+}
+
+.art-progress span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #27ae60, #7bd88f);
+}
+
+/* ------------------------------------------------------------------ *
+ * 2. Layout
+ * ------------------------------------------------------------------ */
+
+.art-wrap {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2.2rem 1.15rem 3.6rem;
+}
+
+.art-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20.5rem;
+    gap: 2.2rem;
+    align-items: start;
+}
+
+.art-main {
+    min-width: 0;
+}
+
+.art-body {
+    text-transform: none;
+    padding: 2.2rem 2.4rem;
+    border: 1px solid #eceff2;
+    border-radius: 18px;
+    background: #fff;
+    font-size: 1.06rem;
+    line-height: 1.95;
+    color: #2b3641;
+    text-align: start;
+}
+
+.art-body > p {
+    margin: 0 0 1.4em;
+}
+
+.art-body > p:last-child {
+    margin-bottom: 0;
+}
+
+.art-body > p:first-child {
+    font-size: 1.16rem;
+    line-height: 1.85;
+    color: #1a232c;
+}
+
+/* Anything richer than plain paragraphs, in case an editor starts using it. */
+.art-body h2,
+.art-body h3 {
+    margin: 1.8em 0 0.6em;
+    font-family: "Lora", serif;
+    font-size: 1.4rem;
+    line-height: 1.4;
+    color: #16202a;
+}
+
+.art-body blockquote {
+    margin: 1.6em 0;
+    padding: 1rem 1.3rem;
+    border-inline-start: 4px solid #27ae60;
+    border-radius: 0 12px 12px 0;
+    background: #f4faf6;
+    font-size: 1.08rem;
+    color: #1f2a33;
+}
+
+.art-body img {
+    display: block;
+    width: 100%;
+    margin: 1.6em 0;
+    border-radius: 14px;
+}
+
+.art-body ul,
+.art-body ol {
+    margin: 0 0 1.4em;
+    padding-inline-start: 1.4em;
+}
+
+.art-body li {
+    margin-bottom: 0.5em;
+}
+
+.art-body a {
+    color: #1d7a45;
+    text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------ *
+ * 3. Action bar
+ * ------------------------------------------------------------------ */
+
+.art-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-top: 1.1rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid #eceff2;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.art-actions__group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.art-act-form {
+    margin: 0;
+}
+
+.art-act {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 2.5rem;
+    padding: 0 0.95rem;
+    border: 1px solid #e2e7ec;
+    border-radius: 999px;
+    background: #fff;
+    color: #3c4753;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.art-act i {
+    font-size: 0.95rem;
+    color: inherit;
+}
+
+.art-act:hover {
+    border-color: #27ae60;
+    background: #f2fbf5;
+    color: #1d7a45;
+}
+
+.art-act.is-on {
+    border-color: #27ae60;
+    background: #e9f9ef;
+    color: #1d7a45;
+}
+
+.art-actions__share-label {
+    margin-inline-end: 0.2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #93a0ac;
+}
+
+.art-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border: 1px solid #e2e7ec;
+    border-radius: 50%;
+    background: #fff;
+    color: #46525e;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.art-icon:hover {
+    border-color: #27ae60;
+    background: #f2fbf5;
+    color: #1d7a45;
+}
+
+.art-icon.is-on {
+    border-color: #27ae60;
+    background: #e9f9ef;
+    color: #1d7a45;
+}
+
+/* ------------------------------------------------------------------ *
+ * 4. Rating card
+ * ------------------------------------------------------------------ */
+
+.art-rate-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.1rem;
+    padding: 1rem 1.4rem;
+    border: 1px solid #eceff2;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.art-rate-card__score {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.art-rate-card__score strong {
+    font-family: "Lora", serif;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: #16202a;
+}
+
+.art-rate-card__stars {
+    display: inline-flex;
+    gap: 0.1rem;
+    color: #d6dbe1;
+    font-size: 0.85rem;
+}
+
+.art-rate-card__stars .is-on {
+    color: #f0b429;
+}
+
+.art-rate-card__score > span {
+    font-size: 0.8rem;
+    color: #8b96a1;
+}
+
+.art-rate {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+}
+
+.art-rate__label {
+    font-size: 0.82rem;
+    color: #6b7784;
+}
+
+.art-rate__stars {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: 0.1rem;
+}
+
+.art-rate__stars input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.art-rate__stars label {
+    margin: 0;
+    padding: 0 0.06rem;
+    color: #d6dbe1;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.art-rate__stars label:hover,
+.art-rate__stars label:hover ~ label {
+    color: #f0b429;
+}
+
+.art-rate__stars label.is-on {
+    color: #f0b429;
+}
+
+.art-rate__submit {
+    height: 2.3rem;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: #27ae60;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.art-rate__submit:hover {
+    background: #1d7a45;
+}
+
+.art-rate__guest {
+    text-transform: none;
+    margin: 0;
+    font-size: 0.88rem;
+    color: #6b7784;
+}
+
+.art-rate__guest a {
+    color: #1d7a45;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------ *
+ * 5. Comments
+ * ------------------------------------------------------------------ */
+
+.art-comments {
+    margin-top: 2rem;
+    padding: 1.7rem 1.8rem 1.9rem;
+    border: 1px solid #eceff2;
+    border-radius: 18px;
+    background: #fff;
+}
+
+.art-comments__head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+}
+
+.art-comments__head h2 {
+    margin: 0;
+    font-family: "Lora", serif;
+    font-size: 1.35rem;
+    color: #16202a;
+}
+
+.art-comments__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.7rem;
+    height: 1.7rem;
+    padding: 0 0.45rem;
+    border-radius: 999px;
+    background: #eef7f1;
+    color: #1d7a45;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.art-comments__empty {
+    text-transform: none;
+    margin: 0 0 1.2rem;
+    padding: 1.2rem;
+    border: 1px dashed #dfe4ea;
+    border-radius: 14px;
+    background: #fbfcfd;
+    color: #7b8794;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.art-comment-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0.9rem;
+    margin: 0 0 1.4rem;
+    padding: 0;
+    list-style: none;
+}
+
+.art-comment {
+    display: flex;
+    width: 100%;
+    gap: 0.85rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid #eff2f5;
+    border-radius: 14px;
+    background: #fbfcfd;
+}
+
+.art-comment__avatar {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: #e9f9ef;
+    color: #1d7a45;
+    font-family: "Lora", serif;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.art-comment__body {
+    min-width: 0;
+    flex: 1;
+}
+
+.art-comment__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+}
+
+.art-comment__top strong {
+    font-size: 0.92rem;
+    color: #16202a;
+}
+
+.art-comment__top time {
+    font-size: 0.76rem;
+    color: #97a2ae;
+}
+
+.art-comment__body p {
+    text-transform: none;
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: #3a4550;
+    text-align: start;
+}
+
+.art-comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin: 0;
+    padding-top: 1.2rem;
+    border-top: 1px dashed #e7ebef;
+}
+
+.art-comment-form label {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #3c4753;
+}
+
+.art-comment-form .form-control {
+    min-height: 6.5rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid #dfe4ea;
+    border-radius: 14px;
+    background: #fbfcfd;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #1d262e;
+    resize: vertical;
+}
+
+.art-comment-form .form-control:focus {
+    border-color: #27ae60;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.16);
+}
+
+.art-comment-form__submit {
+    align-self: flex-start;
+    height: 2.6rem;
+    padding: 0 1.5rem;
+    border: 0;
+    border-radius: 999px;
+    background: #27ae60;
+    color: #fff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.art-comment-form__submit:hover {
+    background: #1d7a45;
+}
+
+/* Signed out state. */
+.art-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid #e6f1ea;
+    border-radius: 14px;
+    background: #f4faf6;
+}
+
+.art-cta > i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: #e3f5ea;
+    color: #1d7a45;
+    font-size: 1rem;
+}
+
+.art-cta > div {
+    flex: 1 1 12rem;
+    min-width: 0;
+}
+
+.art-cta strong {
+    display: block;
+    font-size: 0.94rem;
+    color: #16202a;
+}
+
+.art-cta p {
+    text-transform: none;
+    margin: 0.15rem 0 0;
+    font-size: 0.84rem;
+    color: #6b7784;
+}
+
+.art-cta__btn {
+    display: inline-flex;
+    align-items: center;
+    height: 2.5rem;
+    padding: 0 1.2rem;
+    border-radius: 999px;
+    background: #27ae60;
+    color: #fff;
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.art-cta__btn:hover {
+    background: #1d7a45;
+    color: #fff;
+}
+
+/* ------------------------------------------------------------------ *
+ * 6. Sidebar
+ * ------------------------------------------------------------------ */
+
+.art-side {
+    position: sticky;
+    top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.art-card {
+    padding: 1.3rem 1.35rem;
+    border: 1px solid #eceff2;
+    border-radius: 18px;
+    background: #fff;
+}
+
+.art-card__kicker {
+    margin: 0 0 0.9rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #9aa5b1;
+}
+
+.art-author__avatar {
+    display: block;
+    width: 62px;
+    height: 62px;
+    margin-bottom: 0.7rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #eef1f4;
+}
+
+.art-author__name {
+    margin: 0 0 0.4rem;
+    font-family: "Lora", serif;
+    font-size: 1.12rem;
+    color: #16202a;
+}
+
+.art-author__bio {
+    text-transform: none;
+    margin: 0 0 0.9rem;
+    font-size: 0.87rem;
+    line-height: 1.7;
+    color: #6b7784;
+}
+
+.art-author__stats {
+    display: flex;
+    gap: 0.6rem;
+    margin: 0 0 0.9rem;
+    padding: 0;
+    list-style: none;
+}
+
+.art-author__stats li {
+    flex: 1;
+    padding: 0.55rem 0.7rem;
+    border-radius: 12px;
+    background: #f7f9fa;
+    text-align: center;
+}
+
+.art-author__stats strong {
+    display: block;
+    font-size: 1rem;
+    color: #16202a;
+}
+
+.art-author__stats span {
+    font-size: 0.72rem;
+    color: #8b96a1;
+}
+
+.art-author__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1d7a45;
+    text-decoration: none;
+}
+
+.art-author__link:hover {
+    text-decoration: underline;
+}
+
+.art-share__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.art-icon--wide {
+    width: 100%;
+    height: 2.4rem;
+    gap: 0.45rem;
+    padding: 0 0.7rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.art-topics__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+/* ------------------------------------------------------------------ *
+ * 7. Related strip
+ * ------------------------------------------------------------------ */
+
+.art-related {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e7ebef;
+}
+
+.art-related__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+}
+
+.art-related__head h2 {
+    margin: 0;
+    font-family: "Lora", serif;
+    font-size: 1.45rem;
+    color: #16202a;
+}
+
+.art-related__head a {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1d7a45;
+    text-decoration: none;
+}
+
+.art-related__head a:hover {
+    text-decoration: underline;
+}
+
+/* The archive card carries a wishlist link with an inline margin; inside a
+ * strip of three it should sit flush like the rest. */
+.art-related .wishlist-guest {
+    margin-inline-start: 0 !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * 8. Responsive
+ * ------------------------------------------------------------------ */
+
+@media (max-width: 991.98px) {
+    .art-hero {
+        min-height: 24rem;
+    }
+
+    .art-hero__inner {
+        padding: 2.4rem 1.15rem 1.9rem;
+    }
+
+    .art-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.6rem;
+    }
+
+    .art-side {
+        position: static;
+        order: 2;
+    }
+
+    .art-body {
+        padding: 1.6rem 1.4rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .art-hero {
+        min-height: 21rem;
+    }
+
+    .art-hero__inner {
+        padding: 1.6rem 1rem 1.5rem;
+    }
+
+    .art-hero__title {
+        font-size: 1.55rem;
+        line-height: 1.45;
+    }
+
+    .art-hero__meta {
+        font-size: 0.78rem;
+        gap: 0.3rem 0.55rem;
+    }
+
+    .art-hero__meta .art-dot {
+        display: none;
+    }
+
+    .art-hero__avatar {
+        width: 34px;
+        height: 34px;
+    }
+
+    .art-crumbs {
+        font-size: 0.68rem;
+    }
+
+    .art-wrap {
+        padding: 1.3rem 1rem 2.4rem;
+    }
+
+    .art-body {
+        padding: 1.3rem 1.15rem;
+        font-size: 1rem;
+        line-height: 1.9;
+        border-radius: 14px;
+    }
+
+    .art-actions {
+        padding: 0.7rem;
+        gap: 0.6rem;
+    }
+
+    .art-actions__group {
+        gap: 0.35rem;
+    }
+
+    .art-act {
+        height: 2.3rem;
+        padding: 0 0.7rem;
+        font-size: 0.82rem;
+    }
+
+    .art-actions__share-label {
+        display: none;
+    }
+
+    .art-icon {
+        width: 2.15rem;
+        height: 2.15rem;
+        font-size: 0.82rem;
+    }
+
+    .art-rate-card {
+        padding: 0.9rem 1rem;
+    }
+
+    .art-comments {
+        padding: 1.2rem 1.1rem 1.4rem;
+        border-radius: 14px;
+    }
+
+    .art-comment {
+        padding: 0.85rem;
+    }
+
+    .art-cta__btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .art-related {
+        margin-top: 2rem;
+    }
+}
