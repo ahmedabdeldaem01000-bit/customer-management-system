@@ -25,10 +25,10 @@
                             <tbody>
                                 @foreach($settings as $setting)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $setting->key }}</td>
-                                    <td>{{ $setting->value }}</td>
-                                    <td>
+                                    <td data-label="#">{{ $loop->iteration }}</td>
+                                    <td data-label="key">{{ $setting->key }}</td>
+                                    <td data-label="Value">{{ $setting->value }}</td>
+                                    <td data-label="Action">
                                         @include('Admin.layout.actions.show' , ['route' => 'Admin.setting.show' , 'id' => $setting->id])
                                         @include('Admin.layout.actions.edit' , ['route' => 'Admin.setting.edit' , 'id' => $setting->id])
                                         @include('Admin.layout.actions.delete' , ['route' => 'Admin.setting.destroy' , 'id' => $setting->id])

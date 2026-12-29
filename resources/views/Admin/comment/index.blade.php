@@ -26,11 +26,11 @@
                             <tbody>
                                 @foreach($comments as $comment)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $comment->user->name }}</td>
-                                    <td><a href="{{route('Admin.article.show', $comment->article->id)}}">{{ $comment->article->title }}</a></td>
-                                    <td>{{ Str::words($comment->content, 5) }}</td>
-                                    <td>
+                                    <td data-label="#">{{ $loop->iteration }}</td>
+                                    <td data-label="Name">{{ $comment->user->name }}</td>
+                                    <td data-label="Article"><a href="{{route('Admin.article.show', $comment->article->id)}}">{{ $comment->article->title }}</a></td>
+                                    <td data-label="Content">{{ Str::words($comment->content, 5) }}</td>
+                                    <td data-label="Action">
                                         @include('Admin.layout.actions.show' , ['route' => 'Admin.comment.show' , 'id' => $comment->id])
                                         @include('Admin.layout.actions.edit' , ['route' => 'Admin.comment.edit' , 'id' => $comment->id])
                                         @include('Admin.layout.actions.delete' , ['route' => 'Admin.comment.destroy' , 'id' => $comment->id])

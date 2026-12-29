@@ -32,6 +32,23 @@ class DashboardController extends Controller
             ->orderByDesc('views_count')
             ->limit(5)
             ->get();
-        return view('Admin.Dashboard.index', compact('users', 'messages', 'articles', 'authors', 'articles_new', 'articles_popular'));
+        // Side column of the dashboard: the newest messages and the authors
+        // with the most articles, both straight from the database.
+        $latest_messages = Contact::latest()->limit(4)->get();
+        $top_authors = User::where('rule_id', 2)
+            ->withCount('articles')
+            ->orderByDesc('articles_count')
+            ->limit(4)
+            ->get();
+        return view('Admin.Dashboard.index', compact(
+            'users',
+            'messages',
+            'articles',
+            'authors',
+            'articles_new',
+            'articles_popular',
+            'latest_messages',
+            'top_authors'
+        ));
     }
 }

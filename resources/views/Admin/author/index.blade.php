@@ -26,11 +26,11 @@
                             <tbody>
                                 @foreach($authors as $author)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $author->name }}</td>
-                                    <td>{{ $author->email }}</td>
-                                    <td>{{ Str::words($author->description, 5) }}</td>
-                                    <td>
+                                    <td data-label="#">{{ $loop->iteration }}</td>
+                                    <td data-label="Name">{{ $author->name }}</td>
+                                    <td data-label="Email">{{ $author->email }}</td>
+                                    <td data-label="Description">{{ Str::words($author->description, 5) }}</td>
+                                    <td data-label="Action">
                                         @include('Admin.layout.actions.show' , ['route' => 'Admin.author.show' , 'id' => $author->id])
                                         @include('Admin.layout.actions.edit' , ['route' => 'Admin.author.edit' , 'id' => $author->id])
                                         @include('Admin.layout.actions.delete' , ['route' => 'Admin.author.destroy' , 'id' => $author->id])

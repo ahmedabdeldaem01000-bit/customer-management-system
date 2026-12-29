@@ -141,7 +141,7 @@
 /* Small screens: a six column table cannot fit 390px, and squeezing it broke
  * words letter by letter ("Pro gra mmi ng"). Give the table a readable
  * minimum and let the card body scroll sideways instead. */
-@media (max-width: 991.98px) {
+@media (min-width: 768px) and (max-width: 991.98px) {
     .content .card-body {
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;

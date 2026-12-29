@@ -1,69 +1,58 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
-        @csrf
-
-        <!-- Name -->
-        <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
+    <div class="auth-card auth-card--wide">
+        <div class="auth-head">
+            <h2>Create your account</h2>
+            <p>Start reading, saving articles and publishing your own.</p>
         </div>
 
-        <!-- Phone -->
-        <div>
-            <x-input-label for="phone" :value="__('Phone')" />
-            <x-text-input id="phone" class="block mt-1 w-full" type="number" name="phone" :value="old('phone')" required autofocus autocomplete="phone" />
-            <x-input-error :messages="$errors->get('phone')" class="mt-2" />
+        @if ($errors->any())
+        <div class="a-alert a-alert--error">
+            <ul>
+                @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+                @endforeach
+            </ul>
         </div>
+        @endif
 
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+        <form method="POST" action="{{ route('register') }}">
+            @csrf
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                type="password"
-                name="password"
-                required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                type="password"
-                name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="block mt-4">
-            <label for="rule_id" class="inline-flex items-center">
-                <input id="rule_id" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="rule_id">
-                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Author') }}</span>
-                <x-input-error :messages="$errors->get('rule_id')" class="mt-2" />
-            </label>
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <div style="margin-right: 162px">
-                <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('login') }}">
-                    {{ __('Already registered?') }}
-                </a>
+            <div class="a-field">
+                <label class="a-label" for="name">Name</label>
+                <input class="a-input" id="name" type="text" name="name" value="{{ old('name') }}" required autofocus autocomplete="name" placeholder="Your full name">
             </div>
 
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
-        </div>
-    </form>
+            <div class="a-field">
+                <label class="a-label" for="phone">Phone</label>
+                <input class="a-input" id="phone" type="tel" name="phone" value="{{ old('phone') }}" required autocomplete="tel" placeholder="01xxxxxxxxx">
+            </div>
+
+            <div class="a-field">
+                <label class="a-label" for="email">Email</label>
+                <input class="a-input" id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="username" placeholder="you@example.com">
+            </div>
+
+            <div class="a-field">
+                <label class="a-label" for="password">Password</label>
+                <input class="a-input" id="password" type="password" name="password" required autocomplete="new-password" placeholder="At least 8 characters">
+            </div>
+
+            <div class="a-field">
+                <label class="a-label" for="password_confirmation">Confirm password</label>
+                <input class="a-input" id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password" placeholder="Repeat your password">
+            </div>
+
+            <div class="a-row">
+                <label class="a-check" for="rule_id">
+                    <input id="rule_id" type="checkbox" name="rule_id">
+                    <span>I want to publish as an author</span>
+                </label>
+            </div>
+
+            <button class="a-btn" type="submit">Create account</button>
+        </form>
+
+        <p class="a-switch">Already registered? <a href="{{ route('login') }}">Log in</a></p>
+    </div>
 </x-guest-layout>

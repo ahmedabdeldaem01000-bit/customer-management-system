@@ -28,16 +28,16 @@
                             <tbody>
                                 @foreach($articles as $article)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $article->title }}</td>
-                                    <td>
+                                    <td data-label="#">{{ $loop->iteration }}</td>
+                                    <td data-label="Title">{{ $article->title }}</td>
+                                    <td data-label="Category">
                                         @foreach ($article->categories as $category)
                                         <ul>
                                             <li>{{ $category->name }}</li>
                                         </ul>
                                         @endforeach
                                     </td>
-                                    <td>
+                                    <td data-label="Action">
                                         @if ($article->status == 'published')
                                         @include('Admin.layout.actions.show' , ['route' => 'article.show' , 'id' => $article->id])
                                         @endif

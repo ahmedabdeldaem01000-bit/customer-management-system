@@ -27,12 +27,12 @@
                         <tbody>
                             @foreach($admins as $admin)
                             <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td>{{ $admin->name }}</td>
-                                <td>{{ $admin->email }}</td>
-                                <td>{{ $admin->phone ?? '-' }}</td>
-                                <td>{{ $admin->rule->name }}</td>
-                                <td>
+                                <td data-label="#">{{ $loop->iteration }}</td>
+                                <td data-label="Name">{{ $admin->name }}</td>
+                                <td data-label="Email">{{ $admin->email }}</td>
+                                <td data-label="Phone">{{ $admin->phone ?? '-' }}</td>
+                                <td data-label="Rule">{{ $admin->rule->name }}</td>
+                                <td data-label="Actions">
                                     @include('Admin.layout.actions.show' , ['route' => 'Admin.admin.show' , 'id' => $admin->id])
                                     @include('Admin.layout.actions.edit' , ['route' => 'Admin.admin.edit' , 'id' => $admin->id])
                                     @include('Admin.layout.actions.delete' , ['route' => 'Admin.admin.destroy' , 'id' => $admin->id])

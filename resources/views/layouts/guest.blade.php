@@ -6,27 +6,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ env('APP_NAME') }}</title>
+    <title>{{ config('app.name') }} · Sign in</title>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="{{ asset('site/Style/css/auth.css') }}">
 </head>
 
-<body class="font-sans antialiased text-gray-900">
-    <div class="flex flex-col items-center min-h-screen pt-6 bg-gray-100 sm:justify-center sm:pt-0 dark:bg-gray-900">
-        <div>
-            <a href="/">
-                <x-application-logo class="w-20 h-20 text-gray-500 fill-current" />
+<body class="auth-body">
+    <div class="auth-shell">
+        <aside class="auth-aside">
+            <a class="auth-brand" href="{{ route('home') }}">
+                <span class="auth-brand__mark">ر</span> {{ config('app.name') }}
             </a>
-        </div>
 
-        <div class="w-full px-6 py-4 mt-6 overflow-hidden bg-white shadow-md sm:max-w-md dark:bg-gray-800 sm:rounded-lg">
+            <div class="auth-aside__body">
+                <span class="auth-aside__eyebrow">Content management</span>
+                <h1>Everything your editorial team needs, in one clean dashboard.</h1>
+                <p>Publish articles, organise categories and keep an eye on comments — all from one place.</p>
+                <ul class="auth-points">
+                    <li><i class="fas fa-check"></i> Publish and edit articles with images in a few clicks.</li>
+                    <li><i class="fas fa-check"></i> Four roles: reader, author, manager and admin.</li>
+                    <li><i class="fas fa-check"></i> Built to work on a phone as well as a desktop.</li>
+                </ul>
+            </div>
+
+            <div class="auth-aside__foot">
+                <span><b>18</b> screens</span>
+                <span><b>4</b> roles</span>
+                <span><b>100%</b> responsive</span>
+            </div>
+        </aside>
+
+        <main class="auth-main">
             {{ $slot }}
-        </div>
+        </main>
     </div>
 </body>
 
