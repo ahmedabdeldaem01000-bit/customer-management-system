@@ -21,8 +21,16 @@ class CategoryController extends Controller
             ->with(['author:id,name,image', 'categories:id,name'])
             ->withAvg('ratings', 'rating')
             ->withCount(['comments', 'likes'])
-            ->paginate(10);
-     
-        return view('site.article.index', compact('articles'));
+            ->latest('created_at')
+            ->paginate(10)
+            ->appends(request()->all());
+
+        // The archive view is shared, so it gets the same data the article
+        // list passes: no filters here, just the category chips.
+        $search = '';
+        $sort = 'newest';
+        $categories = Category::withCount('articles')->orderByDesc('articles_count')->get();
+
+        return view('site.article.index', compact('articles', 'categories', 'search', 'sort', 'category'));
     }
 }
