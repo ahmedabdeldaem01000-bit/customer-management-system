@@ -735,3 +735,35 @@ main .card .text-center {
         padding: 10rem 2rem 5rem;
     }
 }
+
+/* Arabic titles need more vertical room than Latin ones: the glyphs carry
+ * descenders and diacritics, and at 1.45 they collided with the rating row. */
+main .card .card-title {
+    line-height: 1.85;
+    padding-bottom: 0.15rem;
+    word-break: break-word;
+}
+
+main .card .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.featured .body_ .title_post h3 {
+    line-height: 1.6;
+}
+
+/* The card title sits inside an <a>, and the site's global `a { color: black }`
+ * turned the overlay text dark on top of the photo. */
+.featured .post_body a,
+.featured .post_body h3,
+.featured .post_body h6,
+.featured .post_body p {
+    color: #fff;
+}
+
+.featured .body_ {
+    padding: 1rem 1.1rem 1.15rem;
+    gap: 0.6rem;
+}

@@ -100,3 +100,29 @@
         margin-left: 4.6rem !important;
     }
 }
+
+/* Admin tables: long Arabic and English titles were clipped inside a nowrap
+ * cell. Let body cells wrap and give the title column room. */
+.content table.table td {
+    white-space: normal !important;
+    vertical-align: middle;
+    word-break: break-word;
+}
+
+.content table.table td:nth-child(2) {
+    min-width: 13rem;
+}
+
+.content table.table thead th {
+    vertical-align: middle;
+}
+
+/* Keep the row action buttons on one line instead of stacking the delete
+ * button under the other two. */
+.content table.table td:last-child {
+    white-space: nowrap;
+}
+
+.content table.table td:last-child .btn {
+    margin-bottom: 0.15rem;
+}

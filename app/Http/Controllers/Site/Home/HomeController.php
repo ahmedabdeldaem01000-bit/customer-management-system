@@ -16,11 +16,13 @@ class HomeController extends Controller
     public function __invoke(Request $request)
     {
         $categories = Category::all();
-        $most_views = View::with('article')->limit(2)->get();
-        $Most_viewed_article = [];
-        foreach ($most_views as $view) {
-            $Most_viewed_article[] = $view->article;
-        }
+        // One row per article: counting the views table directly repeats the
+        // same article once for every view it has.
+        $Most_viewed_article = Article::withCount('views')
+            ->where('status', 'published')
+            ->orderByDesc('views_count')
+            ->limit(2)
+            ->get();
         $articles = Article::latest('created_at')
             ->where('status', 'published')
             ->limit(6)
