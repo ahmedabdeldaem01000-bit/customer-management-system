@@ -641,3 +641,11 @@
         width: auto;
     }
 }
+
+/* The letter mark is drawn, not typed, so it looks the same on every device. */
+.site-brand__mark svg,
+.brand-mark svg {
+    width: 62%;
+    height: 62%;
+    display: block;
+}

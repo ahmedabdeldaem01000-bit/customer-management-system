@@ -18,7 +18,7 @@
 
 <!-- start Header -->
 <header class="site-header">
-    <a class="site-brand" href="{{ route('home') }}"><span class="site-brand__mark">ر</span>{{ config('app.name') }}</a>
+    <a class="site-brand" href="{{ route('home') }}"><span class="site-brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 7c0 5.2 2.4 7.6 8.5 7.6"/></svg></span>{{ config('app.name') }}</a>
 
     <button class="site-nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
         <i class="fas fa-bars"></i>

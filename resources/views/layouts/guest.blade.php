@@ -21,7 +21,7 @@
     <div class="auth-shell">
         <aside class="auth-aside">
             <a class="auth-brand" href="{{ route('home') }}">
-                <span class="auth-brand__mark">ر</span> {{ config('app.name') }}
+                <span class="auth-brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 7c0 5.2 2.4 7.6 8.5 7.6"/></svg></span> {{ config('app.name') }}
             </a>
 
             <div class="auth-aside__body">

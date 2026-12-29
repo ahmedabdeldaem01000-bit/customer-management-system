@@ -1,7 +1,7 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
     <a href="{{route('home')}}" class="brand-link">
-        <span class="brand-mark">ر</span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 7c0 5.2 2.4 7.6 8.5 7.6"/><circle cx="17.6" cy="14.6" r="0.6" fill="currentColor" stroke="none"/></svg></span>
         <span class="brand-text font-weight-light">{{ config('app.name') }}</span>
     </a>
 

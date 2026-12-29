@@ -31,7 +31,7 @@
                         <div class="top">
                             <h4>Connect with Us</h4>
                             <p>
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla, ut commodo diam libero vitae erat. Aenean faucibus nibh et justo cursus id rutrum lorem imperdiet. Nunc ut sem vitae risus tristique posuere.
+                                We read every message ourselves. Tell us what you are working on and we usually answer within one working day. If you are writing for us, send a short pitch with the topic and the angle you have in mind.
                             </p>
 
                         </div>
