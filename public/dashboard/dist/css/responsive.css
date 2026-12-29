@@ -126,3 +126,13 @@
 .content table.table td:last-child .btn {
     margin-bottom: 0.15rem;
 }
+
+/* Three action buttons need about 8.5rem; without a minimum the last one was
+ * pushed onto a second line. */
+.content table.table td:last-child {
+    min-width: 8.75rem;
+}
+
+.content table.table td:last-child .btn {
+    padding: 0.2rem 0.45rem;
+}
