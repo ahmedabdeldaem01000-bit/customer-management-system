@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Models\Rule;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
@@ -29,6 +30,8 @@ class UserFactory extends Factory
             'description' => fake()->text(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('Hazem@2005'),
+            // Every account needs a role: the column is a foreign key.
+            'rule_id' => fn () => Rule::firstOrCreate(['name' => 'user'])->id,
         ];
     }
 
