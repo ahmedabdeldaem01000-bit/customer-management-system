@@ -32,6 +32,9 @@
     {{-- Shared responsive layer: loaded last so it can adjust every page style --}}
     <link rel="stylesheet" href="{{asset('site/Style/css/responsive.css')}}" />
 
+    {{-- Reveal on scroll, counters and hero motion. Plain CSS and JS. --}}
+    <link rel="stylesheet" href="{{asset('site/Style/css/site-motion.css')}}" />
+
 
 
 

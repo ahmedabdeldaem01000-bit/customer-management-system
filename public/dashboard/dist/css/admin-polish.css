@@ -1,0 +1,197 @@
+/*
+ * Finish and light motion for the admin skin.
+ *
+ * Loaded after AdminLTE and the responsive layer. Plain CSS, no build step,
+ * and it stands down completely for prefers-reduced-motion.
+ */
+
+:root {
+    --admin-radius: 12px;
+    --admin-ink: #1d262e;
+    --admin-muted: #6b7680;
+    --admin-line: #eef1f3;
+}
+
+/* Header */
+.main-header.navbar {
+    background: #fff;
+    border-bottom: 1px solid var(--admin-line);
+    box-shadow: 0 1px 0 rgba(16, 24, 32, 0.04);
+}
+
+.main-header .nav-link {
+    color: #4a5560;
+    transition: color 0.15s ease;
+}
+
+.main-header .nav-link:hover {
+    color: var(--admin-ink);
+}
+
+/* Sidebar */
+.main-sidebar {
+    background: linear-gradient(180deg, #1f2a33 0%, #151d24 100%) !important;
+}
+
+.brand-link {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background 0.15s ease;
+}
+
+.brand-link:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.main-sidebar .nav-link {
+    margin: 2px 8px;
+    padding: 0.55rem 0.8rem;
+    border-radius: 10px;
+    color: #c3ccd4 !important;
+    transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.main-sidebar .nav-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff !important;
+    transform: translateX(2px);
+}
+
+.main-sidebar .nav-link.active {
+    background: #2f6fed !important;
+    color: #fff !important;
+    box-shadow: 0 8px 18px rgba(47, 111, 237, 0.35);
+}
+
+.main-sidebar .nav-header {
+    padding: 1rem 1rem 0.35rem;
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    color: #7f8b95 !important;
+}
+
+/* Stat cards */
+.small-box {
+    overflow: hidden;
+    border-radius: var(--admin-radius);
+    box-shadow: 0 10px 24px rgba(16, 24, 32, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.small-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px rgba(16, 24, 32, 0.16);
+}
+
+.small-box .inner h3 {
+    font-size: 2.1rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.small-box .inner p {
+    margin-top: 0.15rem;
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    opacity: 0.92;
+}
+
+.small-box .icon > i {
+    font-size: 3.4rem;
+    opacity: 0.32;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.small-box:hover .icon > i {
+    opacity: 0.5;
+    transform: scale(1.08) rotate(-4deg);
+}
+
+.small-box-footer {
+    padding: 0.45rem 0.75rem;
+    background: rgba(0, 0, 0, 0.12);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Cards and tables */
+.card {
+    border: 0;
+    border-radius: var(--admin-radius);
+    box-shadow: 0 8px 20px rgba(16, 24, 32, 0.07);
+}
+
+.card-header {
+    background: #fff;
+    border-bottom: 1px solid var(--admin-line);
+    border-radius: var(--admin-radius) var(--admin-radius) 0 0;
+}
+
+.card-title {
+    font-weight: 600;
+    color: var(--admin-ink);
+}
+
+.table thead th {
+    background: #f7f9fa;
+    border-bottom: 1px solid #e6eaee;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--admin-muted);
+}
+
+.table td,
+.table th {
+    padding: 0.7rem 0.75rem;
+}
+
+.table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.table tbody tr:hover {
+    background: #f4f8ff;
+}
+
+.btn {
+    border-radius: 8px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+/* Page transition */
+.content-wrapper .content > .container-fluid {
+    animation: admin-fade 0.35s ease both;
+}
+
+@keyframes admin-fade {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .content-wrapper .content > .container-fluid,
+    .small-box,
+    .small-box .icon > i,
+    .main-sidebar .nav-link,
+    .table tbody tr,
+    .btn {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

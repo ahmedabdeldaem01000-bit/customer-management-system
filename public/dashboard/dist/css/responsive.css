@@ -106,7 +106,7 @@
 .content table.table td {
     white-space: normal !important;
     vertical-align: middle;
-    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .content table.table td:nth-child(2) {
@@ -135,4 +135,29 @@
 
 .content table.table td:last-child .btn {
     padding: 0.2rem 0.45rem;
+}
+
+
+/* Small screens: a six column table cannot fit 390px, and squeezing it broke
+ * words letter by letter ("Pro gra mmi ng"). Give the table a readable
+ * minimum and let the card body scroll sideways instead. */
+@media (max-width: 991.98px) {
+    .content .card-body {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .content table.table {
+        min-width: 46rem;
+    }
+
+    .content table.table td,
+    .content table.table th {
+        white-space: nowrap !important;
+    }
+
+    .content table.table td:nth-child(2) {
+        min-width: 13rem;
+        white-space: normal !important;
+    }
 }

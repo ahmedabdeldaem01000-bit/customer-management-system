@@ -19,7 +19,9 @@ class DashboardController extends Controller
      */
     public function __invoke(Request $request)
     {
-        $users = User::where('rule_id', 1)->count();
+        // Every account, so the card matches the Authors card instead of counting
+        // only the "user" rule.
+        $users = User::count();
         $messages = Contact::count();
         $articles = Article::count();
         $authors = User::where('rule_id', 2)->count();

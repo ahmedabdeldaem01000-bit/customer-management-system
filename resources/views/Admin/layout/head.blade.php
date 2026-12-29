@@ -30,4 +30,5 @@
     <link rel="stylesheet" href="{{asset('dashboard/plugins/summernote/summernote-bs4.min.css')}}">
     <!-- responsive -->
     <link rel="stylesheet" href="{{asset('dashboard/dist/css/responsive.css')}}">
+    <link rel="stylesheet" href="{{asset('dashboard/dist/css/admin-polish.css')}}">
 </head>

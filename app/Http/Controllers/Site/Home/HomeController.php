@@ -27,6 +27,12 @@ class HomeController extends Controller
             ->where('status', 'published')
             ->limit(6)
             ->get();
-        return view('site.home.index', compact('Most_viewed_article', 'categories', 'articles'));
+        $stats = [
+            ['value' => Article::where('status', 'published')->count(), 'label' => 'Articles'],
+            ['value' => $categories->count(), 'label' => 'Categories'],
+            ['value' => \App\Models\User::where('rule_id', 2)->count(), 'label' => 'Authors'],
+        ];
+
+        return view('site.home.index', compact('Most_viewed_article', 'categories', 'articles', 'stats'));
     }
 }

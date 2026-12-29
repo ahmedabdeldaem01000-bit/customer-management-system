@@ -286,6 +286,18 @@ class DemoContentSeeder extends Seeder
                 ])->all()
             );
 
+            // A signed in reader with an empty wishlist makes the wishlist page
+            // look broken in a demo, so give the author account a few saves.
+            if ($index < 4) {
+                Wishlist::firstOrCreate([
+                    'user_id' => $authors['Auhtor@email.com']->id,
+                    'article_id' => $article->id,
+                ], [
+                    'created_at' => $createdAt,
+                    'updated_at' => $createdAt,
+                ]);
+            }
+
             foreach ($users->random(3) as $offset => $commenter) {
                 $article->comments()->create([
                     'user_id' => $commenter->id,

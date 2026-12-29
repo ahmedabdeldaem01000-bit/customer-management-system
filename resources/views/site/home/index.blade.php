@@ -7,6 +7,8 @@
 @include('site.layout.landing', [
     'title' => "Let's do it together.",
     'subTitle' => 'We travel the world in search of stories. Come along for the ride.',
+    'cta' => ['url' => route('article.index'), 'label' => 'Start reading'],
+    'stats' => $stats,
 ])
     <div class="categories col-12 ">
         <!-- sm 10 -->
