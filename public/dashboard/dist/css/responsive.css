@@ -65,3 +65,24 @@
         float: none !important;
     }
 }
+
+/* ------------------------------------------------------------------ *
+ * Desktop sidebar offset
+ *
+ * The layout-fixed skin leaves .content-wrapper at margin-left: 0 on a
+ * wide screen, so the fixed sidebar sits on top of the content. Put the
+ * content back beside the sidebar and keep the collapsed state tight.
+ * ------------------------------------------------------------------ */
+@media (min-width: 992px) {
+    .content-wrapper,
+    .main-footer,
+    .main-header {
+        margin-left: 250px;
+    }
+
+    body.sidebar-collapse .content-wrapper,
+    body.sidebar-collapse .main-footer,
+    body.sidebar-collapse .main-header {
+        margin-left: 4.6rem;
+    }
+}

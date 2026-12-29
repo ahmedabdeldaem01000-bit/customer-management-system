@@ -18,7 +18,8 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             ArticleCategorySeeder::class,
             SettingSeeder::class,
-            ViewSeeder::class
+            ViewSeeder::class,
+            DemoContentSeeder::class
         ]);
     }
 }

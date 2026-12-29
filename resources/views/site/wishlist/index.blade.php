@@ -40,7 +40,7 @@
                             <p>{{$article->article->author->name}}</p>
                         </div>
                         <span class="date">
-                            <p>{{$article->article->created_at}}</p>
+                            <p>{{ $article->article->created_at->format('M j, Y') }}</p>
                         </span>
                     </div>
                 </div>

@@ -466,3 +466,272 @@ form {
         font-size: 0.9rem;
     }
 }
+
+/* ------------------------------------------------------------------ *
+ * 10. Demo polish pass
+ *
+ * Visual pass on the pages that carry the demo: the hero band, the
+ * category chips, the featured cards and the article cards. Same
+ * breakpoints as the rest of the file.
+ * ------------------------------------------------------------------ */
+
+:root {
+    --site-radius: 14px;
+    --site-ink: #1d262e;
+    --site-muted: #79838b;
+    --site-line: #eef1f3;
+}
+
+body {
+    color: var(--site-ink);
+    font-family: "Roboto", "Segoe UI", sans-serif;
+}
+
+/* Hero band: the fixed 500px height left the title hanging over the edge on a
+ * phone. Let the band size itself around the text. */
+.landing {
+    height: auto;
+    min-height: 15rem;
+    padding: 6.5rem var(--site-gutter) 3rem;
+    background-position: center;
+    background-size: cover;
+    text-align: center;
+}
+
+.landing .title {
+    margin-bottom: 0;
+    font-size: inherit;
+}
+
+.landing .title h1 {
+    margin: 0;
+    font-size: clamp(1.9rem, 5vw, 3.1rem);
+    line-height: 1.15;
+    letter-spacing: 0.5px;
+    color: #fff;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+}
+
+.landing .subTitle p {
+    max-width: 34rem;
+    margin: 0.85rem auto 0;
+    font-size: clamp(0.95rem, 2.4vw, 1.1rem);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.94);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+}
+
+/* The header floats over the hero photo, so it needs its own scrim. */
+.site-header {
+    background: linear-gradient(180deg, rgba(12, 18, 24, 0.72) 0%, rgba(12, 18, 24, 0.28) 70%, transparent 100%);
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+}
+
+.site-brand,
+.site-nav__link {
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Category chips instead of a plain list of links. */
+.categories {
+    padding: 1.1rem var(--site-gutter);
+    background: #fff;
+}
+
+.categories ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 60rem;
+    padding: 0;
+}
+
+.categories ul .btn_2 {
+    width: 100%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 999px;
+    background: #f4f6f7;
+    font-family: "Roboto", sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.categories ul .btn_2 a {
+    display: block;
+    color: inherit;
+}
+
+.categories ul .btn_2:hover {
+    background: var(--green);
+    color: #fff;
+}
+
+.categories ul .btn_2:hover a {
+    color: #fff;
+}
+
+/* Featured cards: the title sat straight on the photo with no scrim, so it was
+ * unreadable over a bright image. */
+.featured {
+    width: 100%;
+    max-width: 62rem;
+    gap: 1.1rem;
+}
+
+.featured .post {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--site-radius);
+    box-shadow: 0 10px 24px rgba(16, 24, 32, 0.12);
+    background: #0d1116;
+}
+
+.featured .post > img {
+    display: block;
+    width: 100%;
+    height: 15rem;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.featured .post:hover > img {
+    transform: scale(1.04);
+}
+
+.featured .post_body {
+    background: linear-gradient(180deg, rgba(9, 12, 16, 0) 0%, rgba(9, 12, 16, 0.45) 42%, rgba(9, 12, 16, 0.9) 100%);
+    padding: 0;
+}
+
+.featured .post_body .title_category {
+    top: 0.85rem;
+    left: 0.85rem;
+    padding: 0.28rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(39, 174, 96, 0.92);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.featured .post_body .title_category h6 {
+    font-size: 0.68rem;
+    line-height: 1.2;
+}
+
+.featured .body_ .title_post h3 {
+    font-size: 1.05rem;
+    line-height: 1.35;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+}
+
+/* Article cards (home "latest" list, article list, wishlist). */
+main .card {
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--site-radius);
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(16, 24, 32, 0.08);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+main .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(16, 24, 32, 0.14);
+}
+
+main .card .card-img-top,
+main .card .image-container img {
+    display: block;
+    width: 100%;
+    height: 13rem;
+    object-fit: cover;
+}
+
+main .card .image-container {
+    overflow: hidden;
+}
+
+main .card .card-body {
+    padding: 1rem 1.15rem 0.85rem;
+}
+
+main .card .card-title {
+    margin-bottom: 0;
+    font-family: "Lora", serif;
+    font-size: 1.02rem;
+    line-height: 1.45;
+    color: var(--site-ink);
+}
+
+main .card .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 1.15rem;
+    border-top: 1px solid var(--site-line);
+    background: #fff;
+    font-size: 0.78rem;
+    color: var(--site-muted);
+}
+
+main .card .card-footer .img_name img {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+main .card .card-footer p {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--site-muted);
+}
+
+main .card .rate-article,
+main .card .text-center {
+    color: #f2b01e;
+}
+
+/* Section headings. */
+.title_featured h1,
+.title2 h1 {
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    letter-spacing: 0.2px;
+}
+
+/* Article body. */
+.paragraph p {
+    font-size: 1.02rem;
+    line-height: 1.85;
+    color: #33404a;
+}
+
+@media (min-width: 768px) {
+    .landing {
+        min-height: 24rem;
+        padding: 8.5rem 2rem 4rem;
+    }
+
+    .featured .post > img {
+        height: 17rem;
+    }
+
+    main .card .card-img-top,
+    main .card .image-container img {
+        height: 14rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .landing {
+        min-height: 27rem;
+        padding: 10rem 2rem 5rem;
+    }
+}
