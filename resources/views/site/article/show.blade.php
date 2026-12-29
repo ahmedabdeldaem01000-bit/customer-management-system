@@ -35,7 +35,9 @@
         <img class="art-hero__img" src="{{ FileHelper::articleimage($article->image) }}" alt="{{ $article->title }}">
         <span class="art-hero__scrim" aria-hidden="true"></span>
 
-        <div class="art-hero__inner">
+        {{-- Arabic articles read right to left, so the breadcrumb, the chips
+             and the byline all start from the right edge. --}}
+        <div class="art-hero__inner" @if ($isRtl) dir="rtl" lang="ar" @endif>
             <nav class="art-crumbs" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}">Home</a>
                 <span aria-hidden="true">/</span>

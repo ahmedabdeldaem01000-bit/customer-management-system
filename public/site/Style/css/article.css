@@ -911,8 +911,13 @@ main.art .art-hero__meta time {
     }
 
     .art-hero__meta {
-        font-size: 0.78rem;
-        gap: 0.3rem 0.55rem;
+        font-size: 0.74rem;
+        gap: 0.3rem 0.4rem;
+    }
+
+    .art-hero__meta .art-hero__avatar {
+        width: 30px;
+        height: 30px;
     }
 
     .art-hero__meta .art-dot {
