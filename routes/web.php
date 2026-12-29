@@ -30,6 +30,8 @@ Route::post('/contact/store', [ContactController::class, 'store'])->name('contac
 Route::get('/category', [CategoryController::class, 'index'])->name('category.index');
 Route::get('/category/{category}/article', [CategoryController::class, 'article'])->name('category.article');
 Route::get('/article', [ArticleController::class, 'index'])->name('article.index');
+// Reading is public: rating, likes, wishlist and comments still need an account.
+Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('article.show');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -39,7 +41,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/articles/{article}/toggle-like', [LikeController::class, 'toggleLike'])->name('articles.toggle-like')->middleware('auth');
     Route::post('/articles/{article}/rate', [RatingController::class, 'rateArticle'])->name('articles.rate')->middleware('auth');
     Route::resource('/wishlist', WishlistController::class);
-    Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('article.show');
 
     Route::prefix('Author')->as('Author.')->middleware('author')->group(function () {
         Route::get('/dashboard', DashboardController::class)->name('dashboard.index');

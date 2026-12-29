@@ -29,8 +29,11 @@ class ArticleController extends Controller
      */
     public function show(Article $article)
     {
-        // dd($article);
-        // abort_if($article->status != 'published', 404);
+        // Anyone may read a published article. Drafts stay visible to their
+        // author, admins and managers only.
+        $staff = Auth::check() && (auth()->id() === $article->author_id || in_array(auth()->user()->rule_id, [3, 4]));
+        abort_if($article->status != 'published' && ! $staff, 404);
+
         $userRating = $article->ratings()->where('user_id', auth()->id())->first();
         if (Auth::check()) {
             $hasViewed = $article->views()->where('user_id', auth()->id())->exists();

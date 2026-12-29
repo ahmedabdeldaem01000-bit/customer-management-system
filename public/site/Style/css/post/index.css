@@ -116,3 +116,18 @@ width: 100%;
 .rate-article label:hover~label {
     color: gold;
 }
+
+/* Readers who are not signed in see a prompt instead of a dead control. */
+.rate-article__guest,
+.comment-login {
+    font-size: 0.95rem;
+    color: #666;
+    margin: 0.35rem 0 0.75rem;
+}
+
+.rate-article__guest a,
+.comment-login a {
+    color: var(--green, #27ae60);
+    font-weight: 600;
+    text-decoration: underline;
+}

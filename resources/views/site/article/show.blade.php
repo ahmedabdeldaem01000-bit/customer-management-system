@@ -29,6 +29,7 @@
                             @include('site.layout.Rating.rating', ['article'=>$article])
                             @include('site.layout.forms.wishlist', ['Post' => $article])
                         </div>
+                        @auth
                         <form action="{{ route('articles.rate', $article->id) }}" class="rate-article" method="POST">
                             @csrf
                             <h5 class="mt-1">Your rating of the article:</h5>
@@ -40,6 +41,11 @@
                                 @endfor
                             </button>
                         </form>
+                        @else
+                        <p class="rate-article__guest">
+                            <a href="{{ route('login') }}">Sign in</a> to rate this article.
+                        </p>
+                        @endauth
                     </div>
                     <div>
                         @include('site.layout.forms.like', ['icon' => 'fas fa-thumbs-up', 'type' => 'like'])
@@ -87,12 +93,16 @@
             @endforeach
         </div>
         <h4>Add a Comment</h4>
+        @auth
         <form id="comment-form" action="{{ route('comment.store') }}" method="POST">
             @csrf
             <input type="hidden" name="article_id" value="{{ $article->id }}">
             @include('site.layout.forms.message', ['name' => 'content', 'value' => old('content')])
             <button type="submit">Submit</button>
         </form>
+        @else
+        <p class="comment-login"><a href="{{ route('login') }}">Sign in</a> to join the conversation.</p>
+        @endauth
     </div>
 </main>
 @endsection

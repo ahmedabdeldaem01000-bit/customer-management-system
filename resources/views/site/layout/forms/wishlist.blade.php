@@ -13,9 +13,7 @@
 </form>
 @endif
 @else
-<form action="{{route('wishlist.store')}}" method="POST">
-    @csrf
-    <input type="hidden" name="article_id" value="{{$Post->id}}">
-    <button type="submit" style="margin-left: 190px;background-color: transparent;"><i class="fa-regular fa-bookmark"></i></button>
-</form>
+<a href="{{ route('login') }}" class="wishlist-guest" title="Sign in to save this article" style="margin-left: 190px;background-color: transparent;">
+    <i class="fa-regular fa-bookmark"></i>
+</a>
 @endif
