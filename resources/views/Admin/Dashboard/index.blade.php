@@ -1,4 +1,4 @@
-@extends('admin.app')
+@extends('Admin.app')
 
 @section('title' , 'Dashboard')
 
@@ -11,7 +11,7 @@
                 <!-- small box -->
                 <div class="small-box bg-info">
                     <div class="inner">
-                        <h3>{{ $authors }}</h3>
+                        <h3><span data-count="{{ $authors }}">0</span></h3>
 
                         <p>Authors</p>
                     </div>
@@ -26,7 +26,7 @@
                 <!-- small box -->
                 <div class="small-box bg-success">
                     <div class="inner">
-                        <h3>{{ $articles }}</h3>
+                        <h3><span data-count="{{ $articles }}">0</span></h3>
                         <p>Articles</p>
                     </div>
                     <div class="icon">
@@ -40,7 +40,7 @@
                 <!-- small box -->
                 <div class="small-box bg-warning">
                     <div class="inner">
-                        <h3>{{ $users }}</h3>
+                        <h3><span data-count="{{ $users }}">0</span></h3>
 
                         <p>Users</p>
                     </div>
@@ -54,7 +54,7 @@
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-danger">
                     <div class="inner">
-                        <h3>{{ $messages }}</h3>
+                        <h3><span data-count="{{ $messages }}">0</span></h3>
 
                         <p>Messages</p>
                     </div>
@@ -130,7 +130,7 @@
                                 </div>
                             </div>
                             <div class="card-body">
-                                <table id="example1" class="table table-bordered table-striped">
+                                <table id="example2" class="table table-bordered table-striped">
                                     <thead>
                                         <tr>
                                             <th>#</th>

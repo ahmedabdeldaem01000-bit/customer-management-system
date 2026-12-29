@@ -44,3 +44,5 @@
 <script src="https://js.pusher.com/8.2.0/pusher.min.js"></script>
 <script src="{{asset('js/Notifications.js')}}"></script>
 
+
+<script src="{{asset('dashboard/dist/js/admin-motion.js')}}"></script>

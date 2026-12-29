@@ -7,6 +7,8 @@
 @include('site.layout.landing', [
     'title' => "Let's do it together.",
     'subTitle' => 'We travel the world in search of stories. Come along for the ride.',
+    'cta' => ['url' => route('article.index'), 'label' => 'Start reading'],
+    'stats' => $stats,
 ])
     <div class="categories col-12 ">
         <!-- sm 10 -->
@@ -48,7 +50,7 @@
                                         <p>{{ $article->author->name }}</p>
                                     </span>
                                     <div class="post_date">
-                                        <p>{{$article->created_at}} </p>
+                                        <p>{{ $article->created_at->format('M j, Y') }} </p>
                                     </div>
                                 </span>
                             </div>
@@ -98,7 +100,7 @@
                                     <p>{{$Post->author->name}}</p>
                                 </div>
                                 <span class="date">
-                                    <p>{{$Post->created_at}}</p>
+                                    <p>{{ $Post->created_at->format('M j, Y') }}</p>
                                 </span>
                             </div>
 

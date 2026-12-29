@@ -65,3 +65,99 @@
         float: none !important;
     }
 }
+
+/* ------------------------------------------------------------------ *
+ * Desktop sidebar offset
+ *
+ * The layout-fixed skin leaves .content-wrapper at margin-left: 0 on a
+ * wide screen, so the fixed sidebar sits on top of the content. Put the
+ * content back beside the sidebar and keep the collapsed state tight.
+ * ------------------------------------------------------------------ */
+@media (min-width: 992px) {
+    .content-wrapper,
+    .main-footer,
+    .main-header {
+        margin-left: 250px;
+    }
+
+    body.sidebar-collapse .content-wrapper,
+    body.sidebar-collapse .main-footer,
+    body.sidebar-collapse .main-header {
+        margin-left: 4.6rem;
+    }
+}
+
+@media (min-width: 992px) {
+    body .content-wrapper,
+    body .main-footer,
+    body .main-header {
+        margin-left: 250px !important;
+    }
+
+    body.sidebar-collapse .content-wrapper,
+    body.sidebar-collapse .main-footer,
+    body.sidebar-collapse .main-header {
+        margin-left: 4.6rem !important;
+    }
+}
+
+/* Admin tables: long Arabic and English titles were clipped inside a nowrap
+ * cell. Let body cells wrap and give the title column room. */
+.content table.table td {
+    white-space: normal !important;
+    vertical-align: middle;
+    overflow-wrap: break-word;
+}
+
+.content table.table td:nth-child(2) {
+    min-width: 13rem;
+}
+
+.content table.table thead th {
+    vertical-align: middle;
+}
+
+/* Keep the row action buttons on one line instead of stacking the delete
+ * button under the other two. */
+.content table.table td:last-child {
+    white-space: nowrap;
+}
+
+.content table.table td:last-child .btn {
+    margin-bottom: 0.15rem;
+}
+
+/* Three action buttons need about 8.5rem; without a minimum the last one was
+ * pushed onto a second line. */
+.content table.table td:last-child {
+    min-width: 8.75rem;
+}
+
+.content table.table td:last-child .btn {
+    padding: 0.2rem 0.45rem;
+}
+
+
+/* Small screens: a six column table cannot fit 390px, and squeezing it broke
+ * words letter by letter ("Pro gra mmi ng"). Give the table a readable
+ * minimum and let the card body scroll sideways instead. */
+@media (max-width: 991.98px) {
+    .content .card-body {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .content table.table {
+        min-width: 46rem;
+    }
+
+    .content table.table td,
+    .content table.table th {
+        white-space: nowrap !important;
+    }
+
+    .content table.table td:nth-child(2) {
+        min-width: 13rem;
+        white-space: normal !important;
+    }
+}

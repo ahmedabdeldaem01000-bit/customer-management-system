@@ -39,4 +39,4 @@
 <!-- /.navbar -->
 
 <!-- Main Sidebar Container -->
-@include('admin.layout.sidebar')
+@include('Admin.layout.sidebar')

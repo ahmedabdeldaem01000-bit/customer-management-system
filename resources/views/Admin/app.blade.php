@@ -1,23 +1,23 @@
-@include('admin.layout.head')
+@include('Admin.layout.head')
 
 <body class="hold-transition sidebar-mini layout-fixed">
     <div class="wrapper">
 
         <!-- Preloader -->
-        @include('admin.layout.nav')
+        @include('Admin.layout.nav')
         <!-- Content Wrapper. Contains page content -->
         <div class="content-wrapper">
-            @include('admin.layout.header')
+            @include('Admin.layout.header')
 
             <!-- Main content -->
             @yield('content')
             <!-- /.content -->
         </div>
-        @include('admin.layout.footer')
+        @include('Admin.layout.footer')
     </div>
     <!-- ./wrapper -->
 
-    @include('admin.layout.scripts')
+    @include('Admin.layout.scripts')
 </body>
 
 </html>

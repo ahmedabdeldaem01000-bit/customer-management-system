@@ -37,7 +37,7 @@
                             <p>{{$Post->author->name}}</p>
                         </div>
                         <span class="date">
-                            <p>{{$Post->created_at}}</p>
+                            <p>{{ $Post->created_at->format('M j, Y') }}</p>
                         </span>
                     </div>
                 </div>

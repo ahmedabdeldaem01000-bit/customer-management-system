@@ -19,16 +19,19 @@ class DashboardController extends Controller
      */
     public function __invoke(Request $request)
     {
-        $users = User::where('rule_id', 1)->count();
+        // Every account, so the card matches the Authors card instead of counting
+        // only the "user" rule.
+        $users = User::count();
         $messages = Contact::count();
         $articles = Article::count();
         $authors = User::where('rule_id', 2)->count();
         $articles_new = Article::latest('created_at')->limit(5)->get();
-        $articles_popular =  View::with('article')
+        // Order articles by how many views they have instead of taking the
+        // first five view rows, which repeated the same article.
+        $articles_popular = Article::withCount('views')
+            ->orderByDesc('views_count')
             ->limit(5)
-            ->get()
-            ->pluck('article')
-            ->all();
+            ->get();
         return view('Admin.Dashboard.index', compact('users', 'messages', 'articles', 'authors', 'articles_new', 'articles_popular'));
     }
 }
