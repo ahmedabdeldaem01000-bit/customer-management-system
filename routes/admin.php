@@ -38,7 +38,7 @@ Route::as('Admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::resource('comment', CommentController::class);
     Route::resource('user', UserController::class);
     Route::get('/contact', ContactController::class)->name('contact');
-    Route::resource('profile', ProfileController::class);
+    Route::resource('profile', ProfileController::class)->only(['index', 'update']);
     Route::patch('/profile/{profile}/change-password', [ProfileController::class, 'changePassword'])->name('profile.change-password');
     Route::resource('setting', SettingController::class);
     Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');

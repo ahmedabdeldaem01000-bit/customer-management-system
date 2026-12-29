@@ -34,16 +34,17 @@ Route::get('/article', [ArticleController::class, 'index'])->name('article.index
 Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('article.show');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/panel', \App\Http\Controllers\DashboardRedirectController::class)->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::post('/comment/store', [CommentController::class, 'store'])->name('comment.store');
     Route::post('/articles/{article}/toggle-like', [LikeController::class, 'toggleLike'])->name('articles.toggle-like')->middleware('auth');
     Route::post('/articles/{article}/rate', [RatingController::class, 'rateArticle'])->name('articles.rate')->middleware('auth');
-    Route::resource('/wishlist', WishlistController::class);
+    Route::resource('/wishlist', WishlistController::class)->only(['index', 'store', 'destroy']);
 
     Route::prefix('Author')->as('Author.')->middleware('author')->group(function () {
         Route::get('/dashboard', DashboardController::class)->name('dashboard.index');
-        Route::resource('/post', PostController::class);
+        Route::resource('/post', PostController::class)->except(['show']);
     });
 });

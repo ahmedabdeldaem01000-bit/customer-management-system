@@ -16,7 +16,8 @@ class ArticleController extends Controller
     {
         $articles = Article::latest('updated_at')
             ->where('status', 'published')
-            ->when($request->search, function ($query, $search) {
+            ->when($request->input('search'), function ($query, $search) {
+                $search = is_array($search) ? '' : (string) $search;
                 $query->where('title', 'like', '%' . $search . '%');
             })
             ->paginate(9)

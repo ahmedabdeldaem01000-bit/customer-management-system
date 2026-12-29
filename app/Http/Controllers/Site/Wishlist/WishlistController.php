@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Site\Wishlist;
 
 use App\Http\Controllers\Controller;
-use App\Http\requests\site\Wishlist\WishlistRequest;
+use App\Http\Requests\Site\Wishlist\WishlistRequest;
 use App\Models\Wishlist;
 use Illuminate\Support\Facades\Auth;
 
