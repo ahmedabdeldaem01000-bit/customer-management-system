@@ -24,9 +24,9 @@
                             <tbody>
                                 @foreach($rules as $rule)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{!! $rule->rule() !!}</td>
-                                    <td>
+                                    <td data-label="#">{{ $loop->iteration }}</td>
+                                    <td data-label="Name">{!! $rule->rule() !!}</td>
+                                    <td data-label="Action">
                                         @include('Admin.layout.actions.show' , ['route' => 'Admin.rule.show' , 'id' => $rule->id])
                                         @include('Admin.layout.actions.edit' , ['route' => 'Admin.rule.edit' , 'id' => $rule->id])
                                         @include('Admin.layout.actions.delete' , ['route' => 'Admin.rule.destroy' , 'id' => $rule->id])

@@ -26,11 +26,11 @@
                         <tbody>
                             @foreach($users as $user)
                             <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td>{{ $user->name }}</td>
-                                <td>{{ $user->email }}</td>
-                                <td>{{ $user->phone ?? '-' }}</td>
-                                <td>
+                                <td data-label="#">{{ $loop->iteration }}</td>
+                                <td data-label="Name">{{ $user->name }}</td>
+                                <td data-label="Email">{{ $user->email }}</td>
+                                <td data-label="Phone">{{ $user->phone ?? '-' }}</td>
+                                <td data-label="Actions">
                                     @include('Admin.layout.actions.show', ['route' => 'Admin.user.show', 'id' => $user->id])
                                     @include('Admin.layout.actions.edit', ['route' => 'Admin.user.edit', 'id' => $user->id])
                                     @include('Admin.layout.actions.delete', ['route' => 'Admin.user.destroy', 'id' => $user->id])

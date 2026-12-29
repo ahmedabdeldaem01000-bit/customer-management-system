@@ -195,3 +195,449 @@
         transform: none !important;
     }
 }
+
+
+/* ------------------------------------------------------------------ *
+ * Mobile tables: below 768px every row turns into its own card, so the
+ * table never scrolls sideways and no word wraps letter by letter.
+ * The label of each cell comes from its data-label attribute.
+ * ------------------------------------------------------------------ */
+@media (max-width: 767.98px) {
+    .content .card-body {
+        overflow-x: visible;
+    }
+
+    .content table.table {
+        min-width: 0;
+        border: 0;
+        background: transparent;
+    }
+
+    .content table.table thead {
+        display: none;
+    }
+
+    .content table.table tbody,
+    .content table.table tr,
+    .content table.table td {
+        display: block;
+        width: 100%;
+    }
+
+    .content table.table tbody tr {
+        background: #fff;
+        border: 1px solid var(--admin-line);
+        border-radius: 12px;
+        padding: 0.35rem 0.95rem;
+        margin-bottom: 0.7rem;
+        box-shadow: 0 1px 2px rgba(16, 24, 32, 0.04);
+    }
+
+    .content table.table tbody td {
+        display: grid;
+        grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+        align-items: start;
+        gap: 0.9rem;
+        border: 0 !important;
+        padding: 0.5rem 0 !important;
+        white-space: normal !important;
+        min-width: 0 !important;
+        text-align: end;
+        overflow-wrap: break-word;
+    }
+
+    .content table.table tbody td > * {
+        min-width: 0;
+    }
+
+    .content table.table tbody td + td {
+        border-top: 1px dashed #eef1f4 !important;
+    }
+
+    .content table.table tbody td::before {
+        content: attr(data-label);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #7b8794;
+        text-align: start;
+    }
+
+    .content table.table tbody td[data-label="#"] {
+        display: none;
+    }
+
+    .content table.table tbody td:empty {
+        display: none;
+    }
+
+    .content table.table tbody td ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .content table.table tbody td:last-child .btn {
+        margin-bottom: 0;
+    }
+}
+
+/* ------------------------------------------------------------------ *
+ * Dashboard: header band and stat cards
+ * ------------------------------------------------------------------ */
+.dash-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: linear-gradient(135deg, #1f2a33, #2b3b48);
+    color: #fff;
+    border-radius: var(--admin-radius);
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 12px 26px rgba(16, 24, 32, 0.16);
+}
+
+.dash-hero__eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #f0a878;
+    margin-bottom: 0.35rem;
+}
+
+.dash-hero h2 {
+    font-size: 1.32rem;
+    font-weight: 800;
+    margin: 0 0 0.2rem;
+}
+
+.dash-hero p {
+    margin: 0;
+    color: #b7c4d0;
+    font-size: 0.86rem;
+}
+
+.dash-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.dash-hero__actions .btn {
+    border-radius: 9px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    padding: 0.45rem 0.85rem;
+}
+
+.dash-hero__actions .btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #e8eef4;
+}
+
+.dash-hero__actions .btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.stat-card {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--admin-line);
+    border-radius: var(--admin-radius);
+    padding: 1.05rem 1.1rem 0.85rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--stat-color, #2f6fed);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 30px rgba(16, 24, 32, 0.12);
+}
+
+.stat-card__icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+    color: var(--stat-color, #2f6fed);
+    background: var(--stat-soft, #eaf1ff);
+}
+
+.stat-card__label {
+    font-size: 0.74rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--admin-muted);
+    font-weight: 700;
+}
+
+.stat-card__value {
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--admin-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-card__foot {
+    margin-top: auto;
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: var(--stat-color, #2f6fed);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.stat-card__foot:hover {
+    text-decoration: underline;
+    color: var(--stat-color, #2f6fed);
+}
+
+.stat-card--blue { --stat-color: #2f6fed; --stat-soft: #eaf1ff; }
+.stat-card--green { --stat-color: #1f9d55; --stat-soft: #e8f7ee; }
+.stat-card--amber { --stat-color: #d98324; --stat-soft: #fdf3e4; }
+.stat-card--rose { --stat-color: #d64550; --stat-soft: #fdecee; }
+
+/* Lists inside the dashboard side column */
+.dash-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.dash-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px dashed #eef1f4;
+}
+
+.dash-list li:last-child {
+    border-bottom: 0;
+}
+
+.dash-list__avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: 0 0 32px;
+    background: #eef1f4;
+}
+
+.dash-list__body {
+    min-width: 0;
+}
+
+.dash-list__title {
+    display: block;
+    font-size: 0.87rem;
+    font-weight: 700;
+    color: var(--admin-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dash-list__meta {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--admin-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dash-count {
+    margin-inline-start: auto;
+    flex: 0 0 auto;
+    background: #eef1f4;
+    color: #45525f;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.1rem 0.5rem;
+}
+
+
+/* One letter tile replaces the AdminLTE logo image in the sidebars. */
+.brand-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.brand-mark {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 1.02rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #fff;
+    background: linear-gradient(135deg, #dd783f, #e9a06a);
+    box-shadow: 0 6px 14px rgba(221, 120, 63, 0.3);
+}
+
+.brand-link .brand-text {
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: #fff;
+}
+
+
+/* Dashboard tables sit in a padded card; let them scroll instead of clipping
+ * the action column on narrow desktops. */
+@media (min-width: 768px) {
+    .card-body.p-0 {
+        overflow-x: auto;
+    }
+}
+
+
+/* Categories sit under the title in the dashboard tables so every column fits
+ * without a sideways scroll. */
+.dash-tags {
+    display: block;
+    margin-top: 0.2rem;
+}
+
+.dash-tags a {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #4a5560;
+    background: #eef1f4;
+    border-radius: 999px;
+    padding: 0.05rem 0.45rem;
+    margin-inline-end: 0.25rem;
+    text-decoration: none;
+}
+
+.dash-tags a:hover {
+    background: #e2e7ec;
+    color: #1d262e;
+}
+
+/* E-mails, URLs and other unbroken tokens may still wrap, but ordinary
+   words such as "Programming" must never be split in the middle. */
+@media (max-width: 767.98px) {
+    .content table.table tbody td a[href^="mailto"],
+    .content table.table tbody td .break-anywhere {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Footer: own brand instead of the AdminLTE credit line. */
+.main-footer {
+    border-top: 1px solid var(--admin-line);
+    font-size: 0.85rem;
+    color: #6b7784;
+}
+
+.main-footer .footer-brand {
+    font-weight: 700;
+    color: #1d262e;
+    margin-inline-end: 0.4rem;
+}
+
+.main-footer .footer-brand::after {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #e2673b;
+    margin-inline-start: 0.45rem;
+    vertical-align: middle;
+}
+
+.main-footer .footer-copy {
+    color: #7b8794;
+}
+
+@media (max-width: 767.98px) {
+    .main-footer {
+        text-align: center;
+        line-height: 1.8;
+    }
+    .main-footer .footer-brand::after {
+        display: none;
+    }
+}
+
+/* Action cells hold several buttons side by side: keep the label on its own
+   line and the buttons in one compact row aligned to the end. */
+@media (max-width: 767.98px) {
+    .content table.table tbody td:has(> .btn, > form) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.4rem;
+    }
+
+    .content table.table tbody td:has(> .btn, > form)::before {
+        flex: 1 0 100%;
+        margin-bottom: 0.1rem;
+    }
+
+    .content table.table tbody td:has(> .btn, > form) > form {
+        margin: 0;
+        display: inline-flex;
+    }
+
+    .content table.table tbody td:has(> .btn, > form) .btn {
+        margin: 0;
+        width: auto;
+    }
+}
+
+/* Cells that hold a list (e.g. an article's categories) keep every item in
+   the value column, one line each, aligned with the other values. */
+@media (max-width: 767.98px) {
+    .content table.table tbody td > ul {
+        grid-column: 2;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        text-align: end;
+    }
+
+    .content table.table tbody td > ul li + li {
+        margin-top: 0.15rem;
+    }
+
+    .content table.table tbody td > .badge,
+    .content table.table tbody td > .label {
+        justify-self: end;
+        width: auto;
+    }
+}

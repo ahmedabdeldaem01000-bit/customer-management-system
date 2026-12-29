@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ env('APP_NAME') }} | @yield('title')</title>
+    <title>{{ config('app.name') }} | @yield('title')</title>
 
     <!-- Google Font: Source Sans Pro -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
@@ -30,4 +30,6 @@
     <link rel="stylesheet" href="{{asset('dashboard/plugins/summernote/summernote-bs4.min.css')}}">
     <!-- responsive -->
     <link rel="stylesheet" href="{{asset('dashboard/dist/css/responsive.css')}}">
+    <!-- finish and light motion -->
+    <link rel="stylesheet" href="{{asset('dashboard/dist/css/admin-polish.css')}}">
 </head>

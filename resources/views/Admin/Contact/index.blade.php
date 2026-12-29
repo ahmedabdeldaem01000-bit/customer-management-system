@@ -27,12 +27,12 @@
                             <tbody>
                                 @foreach($contacts as $contact)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $contact->name }}</td>
-                                    <td>{{ $contact->email }}</td>
-                                    <td>{{ $contact->phone }}</td>
-                                    <td>{{ $contact->subject }}</td>
-                                    <td>{{ $contact->message }}</td>
+                                    <td data-label="#">{{ $loop->iteration }}</td>
+                                    <td data-label="Name">{{ $contact->name }}</td>
+                                    <td data-label="Email">{{ $contact->email }}</td>
+                                    <td data-label="Phone">{{ $contact->phone }}</td>
+                                    <td data-label="Subject">{{ $contact->subject }}</td>
+                                    <td data-label="Message">{{ $contact->message }}</td>
                                 </tr>
                                 @endforeach
                             </tbody>

@@ -24,10 +24,10 @@
                             <tbody>
                                 @foreach($wishlist as $article)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td><a href="{{route('Admin.user.show', $article->user->id)}}">{{ $article->user->name }}</a></td>
-                                    <td><a href="{{route('Admin.article.show', $article->article->id)}}">{{ $article->article->title }}</a></td>
-                                    <td><a href="{{route('Admin.author.show', $article->article->author->id)}}">{{ $article->article->author->name }}</a></td>
+                                    <td data-label="#">{{ $loop->iteration }}</td>
+                                    <td data-label="Name"><a href="{{route('Admin.user.show', $article->user->id)}}">{{ $article->user->name }}</a></td>
+                                    <td data-label="Title"><a href="{{route('Admin.article.show', $article->article->id)}}">{{ $article->article->title }}</a></td>
+                                    <td data-label="Author"><a href="{{route('Admin.author.show', $article->article->author->id)}}">{{ $article->article->author->name }}</a></td>
                                 </tr>
                                 @endforeach
                             </tbody>

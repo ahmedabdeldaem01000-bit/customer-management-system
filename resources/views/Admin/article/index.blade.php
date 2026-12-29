@@ -27,18 +27,18 @@
                             <tbody>
                                 @foreach($articles as $article)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $article->title }}</td>
-                                    <td>
+                                    <td data-label="#">{{ $loop->iteration }}</td>
+                                    <td data-label="Title">{{ $article->title }}</td>
+                                    <td data-label="Category">
                                         @foreach ($article->categories as $category)
                                         <ul>
                                             <li><a href="{{route('Admin.category.show', $category->id)}}">{{ $category->name }}</a></li>
                                         </ul>
                                         @endforeach
                                     </td>
-                                    <td><a href="{{route('Admin.author.show', $article->author->id)}}">{{ $article->author->name }}</a></td>
-                                    <td>{!! $article->status() !!}</td>
-                                    <td>
+                                    <td data-label="Author"><a href="{{route('Admin.author.show', $article->author->id)}}">{{ $article->author->name }}</a></td>
+                                    <td data-label="Status">{!! $article->status() !!}</td>
+                                    <td data-label="Action">
                                         @include('Admin.layout.actions.show' , ['route' => 'Admin.article.show' , 'id' => $article->id])
                                         @include('Admin.layout.actions.edit' , ['route' => 'Admin.article.edit' , 'id' => $article->id])
                                         @include('Admin.layout.actions.delete' , ['route' => 'Admin.article.destroy' , 'id' => $article->id])

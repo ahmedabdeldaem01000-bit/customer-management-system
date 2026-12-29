@@ -25,10 +25,10 @@
                             <tbody>
                                 @foreach($categories as $category)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $category->name }}</td>
-                                    <td>{{ Str::words($category->description, 7) }}</td>
-                                    <td>
+                                    <td data-label="#">{{ $loop->iteration }}</td>
+                                    <td data-label="Name">{{ $category->name }}</td>
+                                    <td data-label="Description">{{ Str::words($category->description, 7) }}</td>
+                                    <td data-label="Action">
                                         @include('Admin.layout.actions.show' , ['route' => 'Admin.category.show' , 'id' => $category->id])
                                         @include('Admin.layout.actions.edit' , ['route' => 'Admin.category.edit' , 'id' => $category->id])
                                         @include('Admin.layout.actions.delete' , ['route' => 'Admin.category.destroy' , 'id' => $category->id])

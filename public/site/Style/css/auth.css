@@ -1,0 +1,340 @@
+/*
+ * Sign in / sign up shell.
+ *
+ * Replaces the default Breeze card with a split screen: a dark brand panel on
+ * the left and the form on the right. Plain CSS, no build step.
+ */
+
+.auth-body {
+    margin: 0;
+    min-height: 100vh;
+    background: #eef1f5;
+    font-family: "Nunito", "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #1d262e;
+}
+
+.auth-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    min-height: 100vh;
+}
+
+/* ---------------------------------------------------------------- aside */
+
+.auth-aside {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 44px 48px;
+    color: #fff;
+    background:
+        linear-gradient(160deg, rgba(12, 20, 28, 0.92), rgba(18, 32, 43, 0.82)),
+        url("../image/post.jpg") center/cover no-repeat,
+        #101a24;
+    overflow: hidden;
+}
+
+.auth-aside::after {
+    content: "";
+    position: absolute;
+    inset: auto -20% -40% 40%;
+    height: 420px;
+    background: radial-gradient(circle at center, rgba(221, 120, 63, 0.42), transparent 65%);
+    pointer-events: none;
+}
+
+.auth-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+    color: #fff;
+    text-decoration: none;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-brand__mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #dd783f, #f0a878);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 1rem;
+    color: #fff;
+}
+
+.auth-aside__body {
+    position: relative;
+    z-index: 1;
+    max-width: 30rem;
+}
+
+.auth-aside__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ffd6bd;
+    margin-bottom: 1rem;
+}
+
+.auth-aside h1 {
+    font-family: "Lora", Georgia, serif;
+    font-size: clamp(1.7rem, 2.6vw, 2.35rem);
+    line-height: 1.25;
+    margin: 0 0 0.9rem;
+    color: #fff;
+}
+
+.auth-aside p {
+    color: #c3d0dc;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    margin: 0 0 1.6rem;
+}
+
+.auth-points {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.auth-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.92rem;
+    color: #dbe4ec;
+}
+
+.auth-points i {
+    color: #f0a878;
+    margin-top: 0.2rem;
+}
+
+.auth-aside__foot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    font-size: 0.82rem;
+    color: #94a6b6;
+}
+
+.auth-aside__foot b {
+    color: #fff;
+    font-size: 1.05rem;
+    display: block;
+}
+
+/* ----------------------------------------------------------------- main */
+
+.auth-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 32px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+}
+
+.auth-head h2 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin: 0 0 0.4rem;
+    color: #16202b;
+}
+
+.auth-head p {
+    color: #6b7680;
+    font-size: 0.95rem;
+    margin: 0 0 1.8rem;
+}
+
+.a-field {
+    margin-bottom: 1.05rem;
+}
+
+.a-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #45525f;
+    margin-bottom: 0.35rem;
+}
+
+.a-input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #dbe1e8;
+    background: #fff;
+    border-radius: 11px;
+    padding: 0.72rem 0.9rem;
+    font-size: 0.95rem;
+    color: #1d262e;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.a-input:focus {
+    outline: none;
+    border-color: #dd783f;
+    box-shadow: 0 0 0 3px rgba(221, 120, 63, 0.16);
+}
+
+.a-error {
+    display: block;
+    color: #b3261e;
+    font-size: 0.8rem;
+    margin-top: 0.35rem;
+}
+
+.a-alert {
+    border-radius: 11px;
+    padding: 0.7rem 0.95rem;
+    font-size: 0.88rem;
+    margin-bottom: 1.2rem;
+    background: #eaf6ee;
+    color: #1c6b3a;
+    border: 1px solid #cfe9d9;
+}
+
+.a-alert--error {
+    background: #fdecea;
+    color: #a3201a;
+    border-color: #f5c6c2;
+}
+
+.a-alert ul {
+    margin: 0;
+    padding-inline-start: 1.1rem;
+}
+
+.a-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0.2rem 0 1.3rem;
+    flex-wrap: wrap;
+}
+
+.a-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.87rem;
+    color: #56626d;
+    cursor: pointer;
+}
+
+.a-check input {
+    width: 16px;
+    height: 16px;
+    accent-color: #dd783f;
+}
+
+.a-link {
+    font-size: 0.87rem;
+    color: #b8602c;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.a-link:hover {
+    text-decoration: underline;
+}
+
+.a-btn {
+    width: 100%;
+    border: 0;
+    border-radius: 11px;
+    padding: 0.82rem 1rem;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #dd783f, #c9662f);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 12px 24px rgba(201, 102, 47, 0.24);
+}
+
+.a-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 28px rgba(201, 102, 47, 0.3);
+}
+
+.a-switch {
+    margin: 1.4rem 0 0;
+    font-size: 0.9rem;
+    color: #6b7680;
+    text-align: center;
+}
+
+.a-switch a {
+    color: #b8602c;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.a-switch a:hover {
+    text-decoration: underline;
+}
+
+/* Sign up uses a tighter vertical rhythm so six fields still fit. */
+.auth-card--wide .a-field {
+    margin-bottom: 0.8rem;
+}
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 900px) {
+    .auth-shell {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .auth-aside {
+        padding: 26px 24px 30px;
+        gap: 1.2rem;
+    }
+
+    .auth-aside__body p {
+        margin-bottom: 0;
+    }
+
+    .auth-points,
+    .auth-aside__foot {
+        display: none;
+    }
+
+    .auth-aside h1 {
+        font-size: 1.45rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .auth-main {
+        padding: 32px 22px 48px;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .a-input,
+    .a-btn {
+        transition: none;
+    }
+}

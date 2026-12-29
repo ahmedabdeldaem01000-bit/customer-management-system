@@ -18,7 +18,7 @@
 
 <!-- start Header -->
 <header class="site-header">
-    <a class="site-brand" href="{{ route('home') }}">{{ env('APP_NAME') }}</a>
+    <a class="site-brand" href="{{ route('home') }}"><span class="site-brand__mark">ر</span>{{ config('app.name') }}</a>
 
     <button class="site-nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
         <i class="fas fa-bars"></i>
