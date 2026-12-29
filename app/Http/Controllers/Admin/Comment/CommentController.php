@@ -17,7 +17,7 @@ class CommentController extends Controller
      */
     public function index(Request $request)
     {
-        $comments = Comment::with('user:id,name')
+        $comments = Comment::with(['user:id,name', 'article:id,title'])
             ->latest('updated_at')
             ->when($request->filled('search'), function ($query) use ($request) {
                 $query->whereHas('user', function ($q) use ($request) {

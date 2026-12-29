@@ -1,0 +1,133 @@
+/*
+ * One look for every input on the public site: search, contact, login,
+ * register and the profile form. Same green identity, clear focus and
+ * error states.
+ */
+
+.site-input,
+.site textarea,
+.site select,
+main form input[type="text"],
+main form input[type="email"],
+main form input[type="password"],
+main form input[type="search"],
+main form input[type="tel"],
+main form input[type="number"],
+main form textarea,
+main form select {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid #dfe4ea;
+    border-radius: 12px;
+    background: #fff;
+    font-size: 0.95rem;
+    color: #1d262e;
+    box-shadow: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+main form textarea {
+    min-height: 9rem;
+    line-height: 1.7;
+}
+
+main form input:hover,
+main form textarea:hover,
+main form select:hover {
+    border-color: #cfd8e3;
+}
+
+main form input:focus,
+main form textarea:focus,
+main form select:focus,
+.site-input:focus {
+    border-color: #27ae60;
+    box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.16);
+    outline: none;
+    background: #fff;
+}
+
+main form input.is-invalid,
+main form input:invalid:not(:placeholder-shown),
+main form textarea.is-invalid {
+    border-color: #d64545;
+    box-shadow: 0 0 0 3px rgba(214, 69, 69, 0.12);
+}
+
+main form label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4a5560;
+    margin-bottom: 0.35rem;
+}
+
+main form small,
+main form .text-danger,
+main form .invalid-feedback {
+    font-size: 0.8rem;
+}
+
+main form .text-danger,
+main form .invalid-feedback {
+    color: #d64545 !important;
+    margin-top: 0.3rem;
+}
+
+main form button[type="submit"] {
+    border-radius: 999px;
+    padding: 0.65rem 1.6rem;
+    font-weight: 600;
+    border: 0;
+    background: #27ae60;
+    color: #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+main form button[type="submit"]:hover {
+    background: #229a55;
+    box-shadow: 0 8px 18px rgba(39, 174, 96, 0.22);
+    transform: translateY(-1px);
+}
+
+main form button[type="submit"]:focus-visible {
+    outline: 3px solid rgba(39, 174, 96, 0.35);
+    outline-offset: 2px;
+}
+
+/* The header search keeps its own pill shape, just with the new states. */
+header form input[type="search"],
+header form input[type="text"] {
+    border-radius: 999px 0 0 999px;
+}
+
+header form input[type="search"]:focus,
+header form input[type="text"]:focus {
+    border-color: #27ae60;
+    box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.16);
+}
+
+/* The sign in / register screens already have their own shell. */
+.auth-form input {
+    height: 3.1rem;
+    border-radius: 12px;
+    border: 1px solid #dfe4ea;
+    padding: 0 1rem;
+    width: 100%;
+    font-size: 0.95rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.auth-form input:focus {
+    border-color: #e2673b;
+    box-shadow: 0 0 0 3px rgba(226, 103, 59, 0.18);
+    outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main form button[type="submit"],
+    main form input,
+    main form textarea {
+        transition: none;
+    }
+}

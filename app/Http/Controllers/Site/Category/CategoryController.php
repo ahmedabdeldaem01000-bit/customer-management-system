@@ -17,7 +17,11 @@ class CategoryController extends Controller
     public function article(Category $category)
     {
  
-     $articles = $category->articles()->with('categories')->paginate(10);
+     $articles = $category->articles()
+            ->with(['author:id,name,image', 'categories:id,name'])
+            ->withAvg('ratings', 'rating')
+            ->withCount(['comments', 'likes'])
+            ->paginate(10);
      
         return view('site.article.index', compact('articles'));
     }

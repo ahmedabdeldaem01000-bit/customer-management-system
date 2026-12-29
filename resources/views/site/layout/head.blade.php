@@ -41,6 +41,7 @@
 
 
 
+    <link rel="stylesheet" href="{{ asset('site/Style/css/inputs.css') }}">
 </head>
 
 <body>

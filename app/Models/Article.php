@@ -35,6 +35,12 @@ class Article extends Model
 
     public function averageRating()
     {
+        // When the list query eager loads the aggregate (withAvg) this is a
+        // plain attribute read, so a grid of cards runs one query, not one each.
+        if (array_key_exists('ratings_avg_rating', $this->attributes)) {
+            return (float) ($this->attributes['ratings_avg_rating'] ?? 0);
+        }
+
         return $this->ratings()->avg('rating') ?? 0;
     }
 

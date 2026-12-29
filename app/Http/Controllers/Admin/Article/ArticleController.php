@@ -18,7 +18,8 @@ class ArticleController extends Controller
      */
     public function index(Request $request)
     {
-        $articles = Article::latest('updated_at')
+        $articles = Article::with(['author:id,name', 'categories:id,name'])
+            ->latest('updated_at')
             ->when($request->filled('search'), function ($query) use ($request) {
                 $query->where('title', 'like', '%' . $request->search . '%');
             })

@@ -31,4 +31,5 @@
     <!-- responsive -->
     <link rel="stylesheet" href="{{asset('dashboard/dist/css/responsive.css')}}">
     <link rel="stylesheet" href="{{asset('dashboard/dist/css/admin-polish.css')}}">
+    <link rel="stylesheet" href="{{ asset('dashboard/dist/css/admin-forms.css') }}">
 </head>

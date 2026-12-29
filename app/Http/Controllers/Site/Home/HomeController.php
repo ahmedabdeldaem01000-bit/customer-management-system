@@ -18,12 +18,16 @@ class HomeController extends Controller
         $categories = Category::all();
         // One row per article: counting the views table directly repeats the
         // same article once for every view it has.
-        $Most_viewed_article = Article::withCount('views')
+        $Most_viewed_article = Article::with(['author:id,name,image', 'categories:id,name'])
+            ->withAvg('ratings', 'rating')
+            ->withCount('views')
             ->where('status', 'published')
             ->orderByDesc('views_count')
             ->limit(2)
             ->get();
-        $articles = Article::latest('created_at')
+        $articles = Article::with(['author:id,name,image', 'categories:id,name'])
+            ->withAvg('ratings', 'rating')
+            ->latest('created_at')
             ->where('status', 'published')
             ->limit(6)
             ->get();

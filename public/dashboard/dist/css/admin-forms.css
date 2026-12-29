@@ -1,0 +1,353 @@
+/*
+ * Admin forms and tables: one small file, no build step.
+ * Plain CSS, works with the Bootstrap 4 markup the panel already uses.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap');
+
+:root {
+    --af-ink: #1d262e;
+    --af-muted: #7b8794;
+    --af-line: #e3e8ed;
+    --af-accent: #2f6fed;
+    --af-green: #1f9d55;
+    --af-danger: #e0403f;
+}
+
+body,
+.content,
+.card,
+.table,
+.form-control,
+.btn,
+.main-footer,
+select,
+input,
+textarea {
+    font-family: 'Cairo', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ------------------------------------------------------------------ *
+ * Fields: a consistent box, a label that floats up when the field is
+ * filled or focused, helper text and a clear invalid state.
+ * ------------------------------------------------------------------ */
+.field {
+    position: relative;
+    margin-bottom: 1.35rem;
+}
+
+.field > .form-control,
+.field > select.form-control {
+    height: 3.15rem;
+    padding: 1.25rem 0.9rem 0.35rem;
+    border: 1px solid var(--af-line);
+    border-radius: 10px;
+    background: #fff;
+    font-size: 0.95rem;
+    color: var(--af-ink);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field > textarea.form-control {
+    height: auto;
+    min-height: 9rem;
+    padding-top: 1.5rem;
+}
+
+.field > label {
+    position: absolute;
+    inset-inline-start: 0.95rem;
+    top: 0.95rem;
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--af-muted);
+    pointer-events: none;
+    transition: transform 0.15s ease, font-size 0.15s ease, color 0.15s ease;
+    transform-origin: left top;
+}
+
+.field > .form-control:focus + label,
+.field > .form-control:not(:placeholder-shown) + label,
+.field > select.form-control + label,
+.field > .form-control.has-value + label {
+    transform: translateY(-0.55rem) scale(0.82);
+    color: var(--af-accent);
+}
+
+.field > .form-control:focus {
+    border-color: var(--af-accent);
+    box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.14);
+    outline: none;
+}
+
+.field > .form-control.is-invalid {
+    border-color: var(--af-danger);
+    box-shadow: 0 0 0 3px rgba(224, 64, 63, 0.12);
+}
+
+.field .helper {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.78rem;
+    color: var(--af-muted);
+}
+
+.field .invalid-feedback {
+    display: block;
+    font-size: 0.8rem;
+}
+
+/* Searchable selects (Select2) in the same visual language as the fields. */
+.select2-container--default .select2-selection--single {
+    height: 3.15rem;
+    border: 1px solid var(--af-line);
+    border-radius: 10px;
+    padding: 0.55rem 0.6rem;
+    display: flex;
+    align-items: center;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 3rem;
+}
+
+.select2-container--default.select2-container--focus .select2-selection--single,
+.select2-container--default.select2-container--open .select2-selection--single {
+    border-color: var(--af-accent);
+    box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.14);
+}
+
+.select2-dropdown {
+    border-radius: 10px;
+    border-color: var(--af-line);
+    font-family: 'Cairo', sans-serif;
+}
+
+/* ------------------------------------------------------------------ *
+ * Image field: drop zone, live preview, remove button.
+ * ------------------------------------------------------------------ */
+.image-field {
+    border: 1.5px dashed #cfd8e3;
+    border-radius: 14px;
+    padding: 1rem;
+    background: #fafbfc;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.image-field.is-dragging {
+    border-color: var(--af-accent);
+    background: #f2f6ff;
+}
+
+.image-field__inner {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.image-field__preview {
+    width: 96px;
+    height: 96px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: #eef1f4;
+    border: 1px solid var(--af-line);
+    flex: 0 0 auto;
+}
+
+.image-field__copy {
+    flex: 1 1 12rem;
+    min-width: 0;
+}
+
+.image-field__title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--af-ink);
+    margin: 0 0 0.15rem;
+}
+
+.image-field__hint {
+    font-size: 0.78rem;
+    color: var(--af-muted);
+    margin: 0;
+}
+
+.image-field__actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.55rem;
+}
+
+.image-field input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.image-field__error {
+    color: var(--af-danger);
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+    display: none;
+}
+
+.image-field__error.is-visible {
+    display: block;
+}
+
+/* ------------------------------------------------------------------ *
+ * Tables: calmer lines, a header that stays while scrolling, clearer
+ * row actions and a designed empty state.
+ * ------------------------------------------------------------------ */
+.content .card-body {
+    position: relative;
+}
+
+.content table.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.92rem;
+}
+
+.content table.table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: #f7f9fb;
+    border-bottom: 1px solid var(--af-line);
+    color: #5a6672;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.85rem 1rem;
+    white-space: nowrap;
+}
+
+.content table.table tbody td {
+    padding: 0.85rem 1rem;
+    border-top: 1px solid #f0f3f6;
+    vertical-align: middle;
+    color: #2b3540;
+}
+
+.content table.table tbody tr:hover {
+    background: #fafcff;
+}
+
+.content table.table .btn {
+    border-radius: 9px;
+    padding: 0.32rem 0.6rem;
+    box-shadow: none;
+}
+
+.content table.table .btn + .btn,
+.content table.table form + .btn {
+    margin-inline-start: 0.35rem;
+}
+
+.table-empty {
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--af-muted);
+}
+
+.table-empty svg {
+    width: 44px;
+    height: 44px;
+    stroke: #c3ccd6;
+    margin-bottom: 0.6rem;
+}
+
+.table-empty strong {
+    display: block;
+    color: var(--af-ink);
+    font-size: 1rem;
+    margin-bottom: 0.15rem;
+}
+
+.table-empty span {
+    font-size: 0.85rem;
+}
+
+@media (max-width: 767.98px) {
+    .content table.table thead {
+        display: none;
+    }
+}
+
+/* ------------------------------------------------------------------ *
+ * Works with the markup the panel already uses (.form-group + label),
+ * so every existing form gets the new look without touching each view.
+ * ------------------------------------------------------------------ */
+.content .form-group {
+    position: relative;
+    margin-bottom: 1.35rem;
+}
+
+.content .form-group > label,
+.content .form-group > .col-form-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #5a6672;
+    margin-bottom: 0.35rem;
+}
+
+.content .form-group > .form-control,
+.content .form-group > select.form-control,
+.content .form-group .custom-select {
+    min-height: 3.05rem;
+    border: 1px solid var(--af-line);
+    border-radius: 10px;
+    background-color: #fff;
+    font-size: 0.95rem;
+    color: var(--af-ink);
+    padding: 0.7rem 0.9rem;
+    box-shadow: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.content .form-group > textarea.form-control {
+    min-height: 9rem;
+    padding-top: 0.8rem;
+}
+
+.content .form-group > .form-control:focus,
+.content .form-group .custom-select:focus {
+    border-color: var(--af-accent);
+    box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.14);
+}
+
+.content .form-group > .form-control.is-invalid,
+.content .form-group > .form-control:invalid {
+    border-color: var(--af-danger);
+    box-shadow: 0 0 0 3px rgba(224, 64, 63, 0.1);
+}
+
+.content .form-group small,
+.content .form-group .text-muted {
+    font-size: 0.78rem;
+}
+
+.content .form-group .invalid-feedback,
+.content .form-group .text-danger {
+    font-size: 0.8rem;
+}
+
+/* The search box at the top of every table. */
+.content form input[name="search"] {
+    height: 2.9rem;
+    border-radius: 10px 0 0 10px;
+    border: 1px solid var(--af-line);
+    box-shadow: none;
+}
+
+.content form input[name="search"]:focus {
+    border-color: var(--af-accent);
+    box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.14);
+}

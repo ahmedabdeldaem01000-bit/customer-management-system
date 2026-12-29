@@ -24,3 +24,4 @@
 
 
 <script src="{{asset('dashboard/dist/js/admin-motion.js')}}"></script>
+<script src="{{asset('dashboard/dist/js/admin-forms.js')}}"></script>

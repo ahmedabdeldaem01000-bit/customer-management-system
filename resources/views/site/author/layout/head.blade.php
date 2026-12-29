@@ -32,4 +32,5 @@
     <link rel="stylesheet" href="{{asset('dashboard/dist/css/responsive.css')}}">
     <!-- finish and light motion -->
     <link rel="stylesheet" href="{{asset('dashboard/dist/css/admin-polish.css')}}">
+    <link rel="stylesheet" href="{{ asset('dashboard/dist/css/admin-forms.css') }}">
 </head>
