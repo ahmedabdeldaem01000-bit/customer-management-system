@@ -86,3 +86,17 @@
         margin-left: 4.6rem;
     }
 }
+
+@media (min-width: 992px) {
+    body .content-wrapper,
+    body .main-footer,
+    body .main-header {
+        margin-left: 250px !important;
+    }
+
+    body.sidebar-collapse .content-wrapper,
+    body.sidebar-collapse .main-footer,
+    body.sidebar-collapse .main-header {
+        margin-left: 4.6rem !important;
+    }
+}
