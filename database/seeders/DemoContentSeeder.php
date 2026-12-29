@@ -28,6 +28,7 @@ class DemoContentSeeder extends Seeder
 
         $authors = $this->createAuthors();
         $categories = $this->createCategories();
+        $this->createReaders();
         $this->createArticles($authors, $categories);
         $this->createMessages();
     }
@@ -195,6 +196,33 @@ class DemoContentSeeder extends Seeder
         }
     }
 
+    /**
+     * Readers with Arabic names, used for the comments so the demo reads like
+     * an Arabic product instead of a faker dump.
+     */
+    private function createReaders(): void
+    {
+        $rows = [
+            ['name' => 'منى فتحي', 'email' => 'mona.fathy@example.com'],
+            ['name' => 'أحمد الشناوي', 'email' => 'ahmed.elshenawy@example.com'],
+            ['name' => 'ياسمين عبد الله', 'email' => 'yasmin.abdelrahman@example.com'],
+            ['name' => 'كريم منصور', 'email' => 'karim.mansour@example.com'],
+            ['name' => 'هبة سليم', 'email' => 'heba.selim@example.com'],
+            ['name' => 'طارق عز الدين', 'email' => 'tarek.ezzeldin@example.com'],
+            ['name' => 'سلمى رشدي', 'email' => 'salma.roshdy@example.com'],
+            ['name' => 'محمود الغندور', 'email' => 'mahmoud.elghandour@example.com'],
+        ];
+
+        foreach ($rows as $row) {
+            $user = User::firstOrNew(['email' => $row['email']]);
+            $user->name = $row['name'];
+            $user->rule_id = 1;
+            $user->password = $user->password ?: Hash::make('Aa@11111');
+            $user->image = $user->image ?: 'https://i.pravatar.cc/160?u=' . md5($row['email']);
+            $user->save();
+        }
+    }
+
     private function createArticles(array $authors, array $categories): void
     {
         $articles = [
@@ -280,18 +308,30 @@ class DemoContentSeeder extends Seeder
             ],
         ];
 
+        // Comments are written by Arabic speaking readers, so the names below
+        // and the words they say belong together.
         $commentBodies = [
-            'جزء الـ validation ده هو اللي وقعت فيه أول مرة، شكراً على التوضيح.',
-            'Very useful, especially the part about measuring before optimising.',
+            'جزء الـ validation ده هو اللي وقعت فيه أول مرة، شكرًا على التوضيح.',
+            'شرح ممتاز، خصوصًا الجزء بتاع القياس قبل التحسين. وفّر عليّ وقت كبير.',
             'هل فيه نسخة تفصيلية من الكود نقدر نشوفها؟',
-            'I tried this on a small project last week and it saved me a lot of time.',
+            'جربت الخطوات دي على مشروع صغير الأسبوع اللي فات ووفّرت عليّ يومين شغل.',
             'موضوع ممتاز، محتاج جزء تاني عن الاختبارات.',
-            'The comparison table is exactly what I was looking for.',
-            'سؤال: إيه أفضل طريقة تبدأ بيها لو الفريق صغير؟',
-            'Bookmarked. The section on loading states is underrated.',
+            'جدول المقارنة ده هو اللي كنت بدور عليه بالظبط.',
+            'سؤال: إيه أفضل طريقة أبدأ بيها لو الفريق صغير؟',
+            'حفظت المقال عندي، الجزء بتاع حالات التحميل بيتنسى كتير.',
         ];
 
         $users = User::whereIn('rule_id', [1, 2, 3, 4])->get();
+        $readers = User::whereIn('email', [
+            'mona.fathy@example.com',
+            'ahmed.elshenawy@example.com',
+            'yasmin.abdelrahman@example.com',
+            'karim.mansour@example.com',
+            'heba.selim@example.com',
+            'tarek.ezzeldin@example.com',
+            'salma.roshdy@example.com',
+            'mahmoud.elghandour@example.com',
+        ])->get();
 
         foreach ($articles as $index => $row) {
             $article = Article::create([
@@ -355,7 +395,7 @@ class DemoContentSeeder extends Seeder
                 ]);
             }
 
-            foreach ($users->random(3) as $offset => $commenter) {
+            foreach ($readers->random(3) as $offset => $commenter) {
                 $article->comments()->create([
                     'user_id' => $commenter->id,
                     'content' => $commentBodies[($index + $offset) % count($commentBodies)],

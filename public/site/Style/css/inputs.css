@@ -74,7 +74,8 @@ main form .invalid-feedback {
     margin-top: 0.3rem;
 }
 
-main form button[type="submit"] {
+main form:has(.form-control) button[type="submit"],
+main form:has(textarea) button[type="submit"] {
     border-radius: 999px;
     padding: 0.65rem 1.6rem;
     font-weight: 600;
@@ -84,13 +85,15 @@ main form button[type="submit"] {
     transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
-main form button[type="submit"]:hover {
+main form:has(.form-control) button[type="submit"]:hover,
+main form:has(textarea) button[type="submit"]:hover {
     background: #229a55;
     box-shadow: 0 8px 18px rgba(39, 174, 96, 0.22);
     transform: translateY(-1px);
 }
 
-main form button[type="submit"]:focus-visible {
+main form:has(.form-control) button[type="submit"]:focus-visible,
+main form:has(textarea) button[type="submit"]:focus-visible {
     outline: 3px solid rgba(39, 174, 96, 0.35);
     outline-offset: 2px;
 }
